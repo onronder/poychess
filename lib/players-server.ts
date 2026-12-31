@@ -1,12 +1,14 @@
 import type { Profile, Language } from './profile';
 import { eloChange, resultScore } from './ratings';
-export type PlayerRow = {id:string;token_hash:string;display_name:string;country:string;language:Language;rating:number;games:number;wins:number;draws:number;losses:number;rating_version:number;created_at:number};
+export type PlayerRow = {id:string;token_hash:string;display_name:string;surname:string;login_key:string|null;code_digest:string|null;password_hash:string|null;country:string;language:Language;rating:number;games:number;wins:number;draws:number;losses:number;rating_version:number;created_at:number};
 export const tokenHash=async(value:string)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))).map(b=>b.toString(16).padStart(2,'0')).join('');
-export const publicPlayer=(p:PlayerRow):Profile=>({id:p.id,displayName:p.display_name,country:p.country,language:p.language,rating:p.rating,games:p.games,wins:p.wins,draws:p.draws,losses:p.losses});
+// This is the owner's profile view. Public standings use a separate allowlist.
+export const publicPlayer=(p:PlayerRow):Profile=>({id:p.id,displayName:p.display_name,surname:p.surname,hasLoginCode:!!p.password_hash,country:p.country,language:p.language,rating:p.rating,games:p.games,wins:p.wins,draws:p.draws,losses:p.losses});
 export async function authenticatedPlayer(db:D1Database, request:Request) {
   const token=request.headers.get('X-Profile-Token');
   if(!token||token.length>100)return null;
-  return db.prepare('SELECT * FROM players WHERE token_hash=?').bind(await tokenHash(token)).first<PlayerRow>();
+  const hash=await tokenHash(token);
+  return db.prepare('SELECT * FROM players WHERE token_hash=? OR id IN (SELECT player_id FROM player_sessions WHERE token_hash=? AND expires_at>?)').bind(hash,hash,Date.now()).first<PlayerRow>();
 }
 export type RatedRoom={code:string;status:string;result:string|null;rated:number;white_player_id:string|null;black_player_id:string|null;white_queen_jumps:number;black_queen_jumps:number;white_hint_count:number;black_hint_count:number;moves:string};
 export type RatingResult={white_before:number;black_before:number;white_after:number;black_after:number};

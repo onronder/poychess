@@ -1,4 +1,5 @@
 import { Chess } from './chess.js';
+import { botLevel } from './bot-levels.js';
 
 const values={p:100,n:320,b:335,r:500,q:900,k:0};
 const TIMEOUT=Symbol('search timeout');
@@ -113,6 +114,7 @@ function repeatPenalty(move,history,game){
   return count*14;
 }
 function chooseMove(game,level,options={}){
+  const difficulty=botLevel(level);
   if(options.book){const book=openingMove(game);if(book)return book;}
   const candidates=ordered(game._moves());if(!candidates.length)return null;
   const history=game.history({verbose:true});
@@ -122,8 +124,8 @@ function chooseMove(game,level,options={}){
     let score;try{score=-evaluate(game);}finally{pop(game);}
     return {move,score:score-penalty,penalty};
   }).sort((a,b)=>b.score-a.score);
-  deadline=performance.now()+[0,350,850,1600][level];
-  for(let depth=1;depth<=[0,2,3,4][level];depth++){
+  deadline=performance.now()+difficulty.time;
+  for(let depth=1;depth<=difficulty.depth;depth++){
     const scored=[];let interrupted=false;
     try{for(const {move,penalty} of complete){
       push(game,move);let score;
@@ -134,7 +136,9 @@ function chooseMove(game,level,options={}){
     complete=scored.sort((a,b)=>b.score-a.score);
     if(complete[0].score>90000)break;
   }
-  const tolerance=options.hint?0:level===1?18:level===2?8:3;
+  // Beginners still develop their pieces in the opening. Later, easier levels
+  // accept increasingly weaker continuations instead of playing one piece type.
+  const tolerance=options.hint?0:history.length<16?Math.min(30,difficulty.tolerance):difficulty.tolerance;
   const choices=complete.filter(item=>item.score>=complete[0].score-tolerance);
   return asMove(choices[Math.floor(Math.random()*choices.length)].move);
 }
@@ -145,5 +149,5 @@ self.onmessage=({data})=>{
   }else if(data.pgn)game.loadPgn(data.pgn);
   game.setQueenJumpLimits(data.queenJumps);
   const variant=!!(data.queenJumps?.w||data.queenJumps?.b||data.moves?.some(m=>m.queenJumps?.w||m.queenJumps?.b));
-  self.postMessage(chooseMove(game,Math.max(1,Math.min(3,Number(data.level)||2)),{book:!data.hint&&!variant,hint:!!data.hint}));
+  self.postMessage(chooseMove(game,botLevel(data.level).id,{book:!data.hint&&!variant,hint:!!data.hint}));
 };

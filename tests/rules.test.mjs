@@ -4,6 +4,7 @@ import { Chess } from '../public/chess.js';
 import { Chess as StandardChess } from 'chess.js';
 import { replay, puzzles, gameResult, queenSettingError } from '../lib/chess.ts';
 import vm from 'node:vm';
+import { botLevel } from '../public/bot-levels.js';
 import { readFileSync } from 'node:fs';
 
 test('all teaching puzzles have legal, complete continuations',()=>{
@@ -23,8 +24,8 @@ test('replayed move history preserves threefold repetition',()=>{
   const loaded=replay(game.history({verbose:true}).map(m=>({from:m.from,to:m.to})));assert.equal(loaded.isThreefoldRepetition(),true);assert.match(gameResult(loaded),/Üç kez/);
 });
 test('engine returns a legal move and finds immediate mate',()=>{
-  let result;const context={Chess,performance,self:{postMessage:value=>{result=value;}}};
-  vm.runInNewContext(readFileSync(new URL('../public/engine.js',import.meta.url),'utf8').replace("import { Chess } from './chess.js';",''),context);
+  let result;const context={Chess,botLevel,performance,self:{postMessage:value=>{result=value;}}};
+  vm.runInNewContext(readFileSync(new URL('../public/engine.js',import.meta.url),'utf8').replace("import { Chess } from './chess.js';",'').replace("import { botLevel } from './bot-levels.js';",''),context);
   const game=new Chess(puzzles[0].fen);context.self.onmessage({data:{pgn:game.pgn(),level:3}});assert.ok(game.move(result));assert.equal(game.isCheckmate(),true);
   const start=new Chess();context.self.onmessage({data:{pgn:start.pgn(),level:2}});assert.ok(start.move(result));
 });
@@ -57,8 +58,8 @@ test('saved queen-jump moves replay even after the ability is disabled',()=>{
 });
 test('bot opens with varied pawn replies and can handle a queen-jump position',()=>{
   let result;let random=0;const fakeMath=Object.create(Math);fakeMath.random=()=>random;
-  const context={Chess,performance,Math:fakeMath,self:{postMessage:value=>{result=value;}}};
-  vm.runInNewContext(readFileSync(new URL('../public/engine.js',import.meta.url),'utf8').replace("import { Chess } from './chess.js';",''),context);
+  const context={Chess,botLevel,performance,Math:fakeMath,self:{postMessage:value=>{result=value;}}};
+  vm.runInNewContext(readFileSync(new URL('../public/engine.js',import.meta.url),'utf8').replace("import { Chess } from './chess.js';",'').replace("import { botLevel } from './bot-levels.js';",''),context);
   const replies=new Set();
   for(const seed of [.01,.26,.51,.76]){random=seed;const game=new Chess();game.move('e4');context.self.onmessage({data:{pgn:game.pgn(),level:2}});const move=game.move(result);assert.equal(move.piece,'p');replies.add(move.san);}
   assert.equal(replies.size,4);

@@ -4,23 +4,29 @@
 
 ## Oyun
 
-- Bilgisayar rakibi: Web Worker içinde çalışan, üç seviyeli minimax / alfa-beta satranç motoru. Harici AI anahtarı gerekmez. Stockfish değildir; seviye isimleri resmî Elo puanı ifade etmez.
+- Bilgisayar rakibi: Web Worker içinde çalışan, dokuz seviyeli minimax / alfa-beta satranç motoru. Harici AI anahtarı gerekmez. Stockfish değildir; seviye isimleri resmî Elo puanı ifade etmez.
 - Arkadaş maçı: 6 karakterli oda kodu ile iki cihaz. Sunucu hamleleri, oyuncu sırasını, saatleri ve sonuçları doğrular. İstemci yaklaşık 1,5 saniyede bir eşitlenir.
 - Geri alma: arkadaş maçında istek gönderilir; rakip kabul edince son tek hamle geri alınır. Rakip reddedebilir, isteği gönderen iptal edebilir. Yeni hamle isteği iptal eder. Geçen süre geri verilmez, geri alınan hamlenin süre artışı çıkarılır. Bilgisayar maçında bot otomatik kabul eder ve son oyuncu/bot hamle çifti geri alınır.
-- Bot merkez kontrolünü, at/fil gelişimini, rok güvenliğini ve oyun sonundaki piyon ilerlemesini ayrı değerlendirir. Açılışta sürekli piyon sürmek veya aynı taşı tekrar oynatmak gelişimi geciktirir. Taş alma dizileri ve şah tehditleri arama sınırında da incelenir. Taş türü kotası yoktur; kazandıran piyon hamleleri hâlâ seçilebilir. Seviyeler en çok 2/3/4 yarım hamle derinlik ve 350/850/1600 ms arama bütçesi kullanır. Süre dolduğunda yalnızca tamamen aranmış derinliğin sonuçları kullanılır.
+- Bot merkez kontrolünü, at/fil gelişimini, rok güvenliğini ve oyun sonundaki piyon ilerlemesini ayrı değerlendirir. Açılışta sürekli piyon sürmek veya aynı taşı tekrar oynatmak gelişimi geciktirir. Taş alma dizileri ve şah tehditleri arama sınırında da incelenir. Taş türü kotası yoktur; kazandıran piyon hamleleri hâlâ seçilebilir. Bot seçenekleri 100, 200, 400, 600, 1000, 1500, CM, IM ve GM şeklindedir. Bunlar uygulama içi zorluk etiketleridir; resmî Elo ölçümü veya gerçek bir unvan iddiası değildir. Seviyeler 1–6 yarım hamle derinlik ve 80–2500 ms arama bütçesi kullanır; düşük seviyeler daha geniş hamle değerlendirme toleransına sahiptir. Süre dolduğunda yalnızca tamamen aranmış derinliğin sonuçları kullanılır.
 - Rok, geçerken alma, dört taş seçeneğiyle terfi, mat, pat, tekrar ve 50 hamle beraberliği.
 - Dört açıklamalı taktik, temel satranç dersleri, hamle inceleme ve PGN indirme.
 - Yerel bilgisayar oyunu, taktik ilerlemesi ve oyun geçmişi bu tarayıcıda saklanır. Çevrim içi oyun odaları D1'de 24 saat geçerlidir. Oyuncu erişim anahtarı sekme oturumunda tutulur; sayfa yenilenince oyun devam eder.
 
 ## Profil, dil ve liderlik tablosu
 
-- İlk oyundan önce 32 dilden biri, ülke ve ad/takma ad seçilir. Profil ayarlardan düzenlenebilir. Soyadı alanı isteğe bağlıdır, yalnızca tarayıcıda kalır ve sunucuya gönderilmez. Herkese açık liste yalnızca ad/takma ad, ülke, puan ve oyun istatistiklerini içerir.
+- İlk oyundan önce 32 dilden biri, ülke ve ad/takma ad seçilir. Profil ayarlardan düzenlenebilir. Soyadı alanı isteğe bağlıdır ve hesap girişinde kullanılır; sunucuda özel profil bilgisi olarak saklanır. Herkese açık liste yalnızca ad/takma ad, ülke, puan ve oyun istatistiklerini içerir.
 - Her yeni profil API üzerinden **100 Elo** ile oluşturulur. Galibiyet **+5**, mağlubiyet **−3**, beraberlik **0** puandır. Bu sabit PoyChess puan sistemidir; klasik rakip gücüne dayalı Elo veya resmî federasyon derecesi değildir. Puanlar sıfırın altında da olabilir; her kayıp tam 3 puandır.
 - Yalnızca iki farklı profille oynanan yeni standart çevrim içi maçlar puanlıdır. Bot, taktik ve güncellemeden önce açılmış özel kurallı maçlar puansızdır. Gizli panel, erişim kodu, maç içi motor ipuçları ve vezir atlama ayarları kaldırıldı. Eski istekler sunucuda 410 ile reddedilir. Taktik öğretimindeki açıklamalı ipuçları korunur.
 - D1 oyuncu ve sonuç kayıtlarını kalıcı tutar. İstemci puan gönderemez. Her oda için tek sonuç kaydı ve atomik D1 batch ile iki oyuncu güncellenir; sürüm kontrolü eşzamanlı maçlardaki kayıp güncellemelerini engeller. Mat, terk, beraberlik ve zaman aşımı puanlanır. İki oyuncu da ayrılmışsa sunucu biten saatleri sonraki profil veya sıralama isteğinde işler.
 - Liderlik tablosu en az bir puanlı maç bitiren ilk 50 oyuncuyu gösterir. Dünya/oyuncunun ülkesi filtresi ve kendi sırası bulunur. Eşit puan: galibiyet, daha az maç, son olarak oyuncu kimliği sırası.
-- Giriş parolası yoktur: rastgele oyuncu anahtarı tarayıcıda saklanır, sunucu yalnızca özetini tutar. Yenileme aynı profili korur; tarayıcı verileri silinirse veya başka cihaz kullanılırsa yeni profil gerekir. Kimlik doğrulamalı hesap kurtarma ve cihazlar arası profil taşıma henüz yoktur. Oda koduyla iki cihazdan maç oynamak çalışır.
+- Yeni hesaba 6 haneli, başka hesapla çakışmayan giriş kodu verilir. Bu kod paroladır; ayrı parola yoktur. Aynı ad/takma ad ve soyadla girişte kod doğrulanır; doğru kod yeni cihazda aynı profili ve Elo puanını açar. Soyadları ve giriş kodları liderlik tablosuna gönderilmez. Kod sadece oluşturulurken gösterilir; açık hesabın profil ayarlarından yenilenebilir. Eski hesaplar kendi açık oturumlarında profili kaydederek kod oluşturur. E-posta ile kurtarma yoktur; kod kaybolduğunda açık bir oturum gerekir.
 - Bu topluluk sıralamasıdır; bir kişinin farklı tarayıcılarda yeni profiller açmasını veya harici motor kullanmasını tespit eden bir sistem içermez.
+
+## Giriş kodu ve oturumlar
+
+Kodlar sunucu dışı gizli POYCHESS_CODE_KEY ile HMAC kullanılarak ayrıştırılır; doğrulama girdisi bcryptjs (cost 10) ile saklanır. Kod veya anahtar kaynak kodda, D1'de ya da istemci paketinde düz metin değildir. Benzersiz code_digest indeksi çakışmayı önler. Ad/soyad NFKC, boşluk ve Türkçe küçük harf normalleştirmesiyle eşleştirilir. Hesap başına 15 dakikada 6 giriş denemesi, ağ başına 100 giriş denemesi uygulanır. Yeni cihazlar ayrı, 90 günlük rastgele oturum anahtarı alır; yalnız özetleri saklanır. Bir cihazdan çıkış diğerlerini kapatmaz; hesap silme tüm oturumları kaldırır.
+
+POYCHESS_CODE_KEY Sites ortam değişkenlerinde secret olarak saklanır. Geliştirmede ayrı bir anahtar .dev.vars içinde kullanılır ve Git'e eklenmez. Anahtar otomatik döndürülmemelidir; değiştirilirse eski kodlarla giriş doğrulanamaz.
 
 ## Hesap silme
 
@@ -30,7 +36,7 @@ Ayarlar → Oyuncu profili → Hesabı sil yolunda onay kutusu ve ayrı silme d�
 
 Türkçe, İngilizce, İspanyolca, Fransızca, Almanca, İtalyanca, Portekizce, Rusça, Ukraynaca, Arapça, Farsça, İbranice, Hintçe, Bengalce, Urduca, Basitleştirilmiş Çince, Geleneksel Çince, Japonca, Korece, Endonezce, Malayca, Vietnamca, Tayca, Felemenkçe, Lehçe, Romence, Macarca, Çekçe, İsveççe, Danca, Norveççe ve Fince.
 
-Menüler, profil, liderlik tablosu, oyun sonuçları, taktik açıklamaları ve dersler çevrilir. Ülke adları seçilen dile göre gösterilir. Arapça, Farsça, İbranice ve Urduca sağdan sola düzen kullanır; satranç tahtası, koordinatlar ve hamle notasyonu yön değiştirmez. Dil tercihi profilde saklanır. Çeviriler lib/locales altında aynı 337 mesaj kimliğini kullanır; Türkçe/İngilizce dışındaki dil paketleri ilk seçimde yüklenir.
+Menüler, profil, liderlik tablosu, oyun sonuçları, taktik açıklamaları ve dersler çevrilir. Ülke adları seçilen dile göre gösterilir. Arapça, Farsça, İbranice ve Urduca sağdan sola düzen kullanır; satranç tahtası, koordinatlar ve hamle notasyonu yön değiştirmez. Dil tercihi profilde saklanır. Çeviriler lib/locales altında aynı 369 mesaj kimliğini kullanır; Türkçe/İngilizce dışındaki dil paketleri ilk seçimde yüklenir.
 
 ## Çalıştırma
 
@@ -42,6 +48,7 @@ npm run build
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_powerful_triton.sql
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_funny_norrin_radd.sql
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0002_closed_steve_rogers.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0003_omniscient_johnny_storm.sql
 npm run dev -- --hostname 127.0.0.1
 ```
 
@@ -54,7 +61,7 @@ npx tsc --noEmit
 node --test tests/locales.test.mjs
 node --test tests/rules.test.mjs
 node --test tests/engine.test.mjs
-node --test tests/rooms.test.mjs tests/ratings.test.mjs tests/delete-account.test.mjs
+node --test --test-concurrency=1 tests/rooms.test.mjs tests/ratings.test.mjs tests/delete-account.test.mjs tests/account-auth.test.mjs
 ```
 
 Oda testleri çalışan 127.0.0.1:5173 sunucusunu ve yerel D1 veritabanını kullanır. Kota ve saat sınır durumlarını hızlı test etmek için yalnızca oluşturduğu test odalarının yerel kayıtlarını düzenler. Üretim sunucusunda çalışmaz.

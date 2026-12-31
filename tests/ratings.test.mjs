@@ -11,7 +11,7 @@ async function api(path,body,headers={}) {
   const r=await fetch(origin+path,{...(body?{method:'POST',body:JSON.stringify(body)}:{}),headers:{'Content-Type':'application/json',...headers}});
   return {status:r.status,data:await r.json()};
 }
-async function profile(displayName='Rating Tester',country='TR') {const r=await api('/api/profile',{displayName,country,language:'en',surname:'DO_NOT_STORE',rating:9999});assert.equal(r.status,201);return r.data;}
+async function profile(displayName='Rating Tester',country='TR') {const r=await api('/api/profile',{displayName,country,language:'en',surname:crypto.randomUUID(),rating:9999});assert.equal(r.status,201);return r.data;}
 async function me(p){const r=await api('/api/profile',null,{'X-Profile-Token':p.token});assert.equal(r.status,200);return r.data.profile;}
 async function match(white,black) {
   const c=await api('/api/rooms',{action:'create'}, {'X-Profile-Token':white.token});assert.equal(c.status,201);
@@ -24,16 +24,16 @@ test('fixed Elo awards +5 for a win, -3 for a loss and zero for a draw',()=>{
   assert.equal(eloChange(1),5);assert.equal(eloChange(0),-3);assert.equal(eloChange(.5),0);
   assert.equal(resultScore('Beyaz şah mat ile kazandı.'),1);assert.equal(resultScore('Siyah süre ile kazandı.'),0);assert.equal(resultScore('Pat — oyun berabere.'),.5);assert.equal(resultScore(null),null);
 });
-test('profile validates inputs, persists preferences and ignores client ratings and surnames',async()=>{
+test('profile validates inputs, persists preferences and keeps private surnames out of public standings and ignores client ratings',async()=>{
   assert.equal(validateProfile({displayName:'x',country:'TR',language:'tr'}),null);
   for(const bad of [{displayName:'<script>'},{country:'XX'},{language:'xx'}])assert.equal((await api('/api/profile',{displayName:'Test Player',country:'TR',language:'tr',...bad})).status,400);
   const p=await profile();assert.equal(p.profile.rating,100);assert.equal(p.profile.games,0);
   assert.equal((await me(p)).id,p.profile.id);
   assert.equal((await api('/api/profile',null,{'X-Profile-Token':'wrong'})).status,401);
-  const update=await api('/api/profile',{displayName:'New Nickname',country:'GB',language:'tr',rating:9999}, {'X-Profile-Token':p.token});
+  const update=await api('/api/profile',{displayName:'New Nickname',country:'GB',language:'tr',rating:9999,currentCode:p.loginCode}, {'X-Profile-Token':p.token});
   assert.equal(update.status,200);assert.equal(update.data.profile.rating,100);assert.equal(update.data.profile.country,'GB');assert.equal(update.data.profile.language,'tr');
   const database=db();const stored=database.prepare('SELECT * FROM players WHERE id=?').get(p.profile.id);database.close();
-  assert.ok(!JSON.stringify(stored).includes('DO_NOT_STORE'));assert.notEqual(stored.token_hash,p.token);
+  assert.ok(stored.surname);assert.ok(!JSON.stringify(stored).includes(p.loginCode));assert.notEqual(stored.token_hash,p.token);
   assert.equal((await api('/api/rooms',{action:'create'})).status,401);
   const c=await api('/api/rooms',{action:'create',name:'Spoofed'}, {'X-Profile-Token':p.token});assert.equal(c.data.whiteName,'New Nickname');
   assert.equal((await api('/api/rooms',{action:'join',code:c.data.code},{'X-Profile-Token':p.token})).status,409);

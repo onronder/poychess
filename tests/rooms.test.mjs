@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { replay } from '../lib/chess.ts';
 const origin='http://127.0.0.1:5173';
-const profile=async(name='Test Player')=>{const response=await fetch(origin+'/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({displayName:name,country:'TR',language:'tr'})});assert.equal(response.status,201);return response.json();};
+const profile=async(name='Test Player')=>{const response=await fetch(origin+'/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({displayName:name,surname:crypto.randomUUID(),country:'TR',language:'tr'})});assert.equal(response.status,201);return response.json();};
 const request=async(body,token='',profileToken='')=>{if(!profileToken&&(body.action==='create'||body.action==='join'))profileToken=(await profile(body.name||'Test Player')).token;const response=await fetch(origin+'/api/rooms',{method:'POST',headers:{'Content-Type':'application/json','X-Player-Token':token,'X-Profile-Token':profileToken},body:JSON.stringify(body)});return {status:response.status,data:await response.json()};};
 const read=async(code,token)=>{const response=await fetch(origin+'/api/rooms?code='+code,{headers:{'X-Player-Token':token}});return {status:response.status,data:await response.json()};};
 function localDb(){const dir=resolve('.wrangler/state/v3/d1/miniflare-D1DatabaseObject');const file=readdirSync(dir).find(f=>f.endsWith('.sqlite'));return new DatabaseSync(resolve(dir,file));}

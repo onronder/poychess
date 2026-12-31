@@ -10,7 +10,7 @@ async function api(path,method='GET',body,headers={}){
   return {status:response.status,data};
 }
 async function profile(name='Disposable Delete QA'){
-  const r=await api('/api/profile','POST',{displayName:name,country:'TR',language:'tr'});assert.equal(r.status,201);return r.data;
+  const r=await api('/api/profile','POST',{displayName:name,surname:crypto.randomUUID(),country:'TR',language:'tr'});assert.equal(r.status,201);return r.data;
 }
 const auth=p=>({'X-Profile-Token':p.token});
 const remove=(p,body={confirm:true},headers={})=>api('/api/profile','DELETE',body,{...auth(p),...headers});
