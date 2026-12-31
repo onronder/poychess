@@ -131,3 +131,5 @@ The portable build runs Vinext directly without a host `timeout` command. The ma
 
 - [vinext Documentation](https://github.com/cloudflare/vinext)
 - [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+
+Tactics use 48 validated positions across four themes, including mirrored layouts. Entry points and Next tactic draw from a persistent browser-local seen queue; all positions are visited before the general queue repeats. Theme buttons select a fresh position within that theme. Completion history remains separate from seen history and retains original exercise IDs.

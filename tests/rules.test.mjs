@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 test('all teaching puzzles have legal, complete continuations',()=>{
   for(const puzzle of puzzles){const game=new Chess(puzzle.fen);for(const uci of puzzle.solution)assert.ok(game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]}));
     if(puzzle.theme.includes('matı')||puzzle.theme.includes('mat'))assert.ok(game.isCheckmate(),puzzle.title);
-    else assert.equal(game.get('d8')?.type,'n');
+    else {assert.equal(game.get(puzzle.solution.at(-1).slice(2,4))?.type,'n');assert.equal(game.board().flat().filter(p=>p?.color==='b'&&p.type==='q').length,0);}
   }
 });
 test('castling, en passant, promotion, and illegal moves',()=>{
