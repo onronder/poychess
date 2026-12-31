@@ -92,3 +92,6 @@ Yerel yönetici testleri yalnızca .dev.vars içindeki POYCHESS_ADMIN_ID=0000000
 - Oynama süresi 15 saniyelik etkinlik bildirimleriyle, görünür oyun ekranındaki aktif bot/çevrim içi maçlarda yaklaşık ölçülür. Sunucu kendi saatini kullanır; istemciden süre kabul etmez. 45 saniyeden uzun boşluklar ve önceki oyunlar sayılmaz. Aynı hesabın cihazları aynı zaman damgasını paylaşır. Bu yaklaşık kullanım ölçümüdür, puan veya ödül belirlemez.
 - Migration 0006 yalnızca ban ve süre sütunlarını ekler; eski verileri değiştirmez.
 - Yerel doğrulama: admin-players, account-auth, delete-account, ratings ve locales testleri. Gerçek oyuncular test için banlanmaz veya silinmez.
+
+### Daha kolay bot seviyeleri
+Yeni oyun seçimi 100 seviyesinde başlar. 100–400 yalnızca tek hamleyi değerlendirir ve taş alışverişlerini uzatarak hesaplamaz; 600–1500 daha kısa arama ve artan hata payıyla oynar. CM/IM/GM daha derin hesaplar. Açılışta farklı taşları geliştirme korunur. Seviye adları kalibre edilmiş federasyon Elo puanı değildir. Motor ve ayar dosyası sürümlü URL ile yenilenir.

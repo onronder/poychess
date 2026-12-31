@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 import {Chess} from '../public/chess.js';
 import {BOT_LEVELS,botLevel} from '../public/bot-levels.js';
-const source=readFileSync(new URL('../public/engine.js',import.meta.url),'utf8').replace("import { Chess } from './chess.js';",'').replace("import { botLevel } from './bot-levels.js';",'');
+const source=readFileSync(new URL('../public/engine.js',import.meta.url),'utf8').replace("import { Chess } from './chess.js';",'').replace("import { botLevel } from './bot-levels.js?v=20261231-easier';",'');
 function engine(seed=123,clock){
   let result,ticks=0;const math=Object.create(Math);
   math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
@@ -44,6 +44,19 @@ test('bot considers recaptures and still plays a winning pawn promotion',()=>{
   const move=trap.move(bot.move(trap,5));assert.notEqual(move.san,'Qxd5');
   const promotion=new Chess('7k/P7/8/8/8/8/8/7K w - - 0 1');
   const promoted=promotion.move(bot.move(promotion,5));assert.equal(promoted.piece,'p');assert.equal(promoted.promotion,'q');
+});
+
+test('beginner bots overlook a defended pawn while stronger levels see the recapture',()=>{
+  const fen='3r2k1/5ppp/8/3p4/8/8/5PPP/3Q2K1 w - - 0 1';
+  let beginnerMistakes=0,strongMistakes=0;
+  for(const seed of [11,29,73,117]){
+    for(const level of [1,2,3,6,9]){
+      const game=new Chess(fen),move=game.move(engine(seed).move(game,level));assert.ok(move);
+      if(move.san==='Qxd5'){if(level<=3)beginnerMistakes++;else strongMistakes++;}
+    }
+  }
+  assert.ok(beginnerMistakes>=8,'beginner search should miss the rook recapture');
+  assert.equal(strongMistakes,0,'advanced bots should recognize this simple trap');
 });
 test('completed and interrupted searches restore board, clocks, castling and repetition state',()=>{
   for(const interrupted of [false,true]){

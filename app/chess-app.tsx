@@ -14,12 +14,12 @@ import { isLanguage, languageDirection } from '@/lib/languages';
 import { BOT_LEVELS, botLevel } from '@/public/bot-levels.js';
 import { Chess, replay, gameResult, formatClock, timeControls, puzzles, pieceNames, type QueenJumps, type PlayedMove } from '@/lib/chess';
 
-const ENGINE_URL='/engine.js?v=20261231-nine-levels';
+const ENGINE_URL='/engine.js?v=20261231-easier';
 
 type Room = {rated:boolean;whiteRating:number|null;blackRating:number|null;whiteCountry:string|null;blackCountry:string|null;ratingResult:{white_before:number;black_before:number;white_after:number;black_after:number}|null;code:string;whiteName:string;blackName:string|null;moves:PlayedMove[];status:string;result:string|null;whiteMs:number;blackMs:number;increment:number;updatedAt:number;serverNow:number;version:number;drawOffer:string|null;takebackOffer:'w'|'b'|null;queenJumps:QueenJumps;role:'w'|'b';turn:'w'|'b';token?:string};
 type LocalGame = {botVersion?:number;id:string;moves:PlayedMove[];whiteMs:number;blackMs:number;stamp:number;active:boolean;result:string|null;color:'w'|'b';level:number;increment:number;queenJumps:QueenJumps};
 type GameRecord = {id:string;date:string;opponent:string;result:string;pgn:string};
-const fresh = ():LocalGame => ({id:Date.now().toString(),moves:[],whiteMs:600000,blackMs:600000,stamp:Date.now(),active:false,result:null,color:'w',level:5,botVersion:2,increment:0,queenJumps:{w:0,b:0}});
+const fresh = ():LocalGame => ({id:Date.now().toString(),moves:[],whiteMs:600000,blackMs:600000,stamp:Date.now(),active:false,result:null,color:'w',level:1,botVersion:2,increment:0,queenJumps:{w:0,b:0}});
 const lessons = [
   {title:'Taşlarını tanı',subtitle:'Satrancın alfabesi',icon:Crown,text:'Şah her yöne bir kare, vezir düz ve çapraz, kale düz, fil çapraz hareket eder. At L çizer ve taşların üzerinden atlayabilir. Piyon ileri gider, çapraz alır; ilk hamlesinde iki kare ilerleyebilir.',tip:'Taşların yaklaşık değeri: piyon 1, at ve fil 3, kale 5, vezir 9. Şahın değeri hesaplanmaz; onu korumalısın.'},
   {title:'Güçlü bir başlangıç',subtitle:'Açılışın üç altın kuralı',icon:Zap,text:'Önce merkezi kontrol et. e4 veya d4 ile başla, atlarını ve fillerini geliştir. Aynı taşı gereksiz yere tekrar oynama. Vezirini çok erken çıkarmak rakibe tempo kazandırabilir.',tip:'Şahını rok yaparak güvene al. Rok için şah ve kale hareket etmemiş olmalı; araları boş olmalı ve şah tehdit altındaki bir kareden geçmemelidir.'},
@@ -39,7 +39,7 @@ export default function ChessApp() {
   const languageRequest=useRef(0);
   const accountDeleted=useRef(false);
   const [name,setName]=useState(t("Satrançsever")); const [joinCode,setJoinCode]=useState('');
-  const [control,setControl]=useState(2); const [level,setLevel]=useState(5); const [side,setSide]=useState('w');
+  const [control,setControl]=useState(2); const [level,setLevel]=useState(1); const [side,setSide]=useState('w');
   const [selected,setSelected]=useState<Square|null>(null); const [flipped,setFlipped]=useState(false);
   const [busy,setBusy]=useState(false); const [thinking,setThinking]=useState(false); const [error,setError]=useState('');
   const [toast,setToast]=useState(''); const [now,setNow]=useState(Date.now()); const [connected,setConnected]=useState(true);

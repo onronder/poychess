@@ -1,5 +1,5 @@
 import { Chess } from './chess.js';
-import { botLevel } from './bot-levels.js';
+import { botLevel } from './bot-levels.js?v=20261231-easier';
 
 const values={p:100,n:320,b:335,r:500,q:900,k:0};
 const TIMEOUT=Symbol('search timeout');
@@ -129,17 +129,23 @@ function chooseMove(game,level,options={}){
     const scored=[];let interrupted=false;
     try{for(const {move,penalty} of complete){
       push(game,move);let score;
-      try{score=-search(game,depth-1,-Infinity,Infinity,1);}finally{pop(game);}
+      try{score=-search(game,depth-1,-Infinity,Infinity,1,difficulty.quiescence);}finally{pop(game);}
       scored.push({move,score:score-penalty,penalty});
     }}catch(error){if(error!==TIMEOUT)throw error;interrupted=true;}
     if(interrupted)break;
     complete=scored.sort((a,b)=>b.score-a.score);
     if(complete[0].score>90000)break;
   }
-  // Beginners still develop their pieces in the opening. Later, easier levels
-  // accept increasingly weaker continuations instead of playing one piece type.
-  const tolerance=options.hint?0:history.length<16?Math.min(30,difficulty.tolerance):difficulty.tolerance;
-  const choices=complete.filter(item=>item.score>=complete[0].score-tolerance);
+  // Easy bots overlook replies and sometimes choose a weaker continuation.
+  // Keep early piece development coherent, without forcing pawn/knight quotas.
+  const promotion=complete.find(item=>item.move.promotion==='q'&&item.score>=complete[0].score-(options.hint?0:12));
+  if(promotion)return asMove(promotion.move);
+  const mistake=!options.hint&&Math.random()<difficulty.mistakes;
+  const window=history.length<12?Math.min(30,difficulty.tolerance):difficulty.tolerance;
+  const tolerance=options.hint?0:mistake?window:Math.min(12,difficulty.tolerance);
+  const eligible=complete.filter(item=>item.score>=complete[0].score-tolerance);
+  const weaker=mistake?eligible.filter(item=>item.score<complete[0].score-12):[];
+  const choices=weaker.length?weaker:eligible;
   return asMove(choices[Math.floor(Math.random()*choices.length)].move);
 }
 self.onmessage=({data})=>{
