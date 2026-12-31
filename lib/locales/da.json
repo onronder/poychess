@@ -369,5 +369,15 @@
   "m367": "Din spillerprofil og Elo-rating følger dig på tværs af enheder. Spilhistorik og taktikfremskridt gemmes på denne enhed.",
   "m368": "Botniveau",
   "m369": "Fortsæt",
-  "m370": "Kontrollerer…"
+  "m370": "Kontrollerer…",
+  "m371": "Administratorpanel",
+  "m372": "Find spiller",
+  "m373": "Denne konto slettes permanent. Alle sessioner afsluttes, og igangværende partier lukkes uden ændring i rating. Dette kan ikke fortrydes.",
+  "m374": "Konto slettet.",
+  "m375": "Administratoradgang er påkrævet.",
+  "m376": "Indlæser spillere…",
+  "m377": "Ingen spillere fundet.",
+  "m378": "Slet valgt konto",
+  "m379": "Forrige side",
+  "m380": "Næste side"
 }

@@ -38,7 +38,7 @@ Ayarlar → Oyuncu profili → Hesabı sil yolunda onay kutusu ve ayrı silme d�
 
 Türkçe, İngilizce, İspanyolca, Fransızca, Almanca, İtalyanca, Portekizce, Rusça, Ukraynaca, Arapça, Farsça, İbranice, Hintçe, Bengalce, Urduca, Basitleştirilmiş Çince, Geleneksel Çince, Japonca, Korece, Endonezce, Malayca, Vietnamca, Tayca, Felemenkçe, Lehçe, Romence, Macarca, Çekçe, İsveççe, Danca, Norveççe ve Fince.
 
-Menüler, profil, liderlik tablosu, oyun sonuçları, taktik açıklamaları ve dersler çevrilir. Ülke adları seçilen dile göre gösterilir. Arapça, Farsça, İbranice ve Urduca sağdan sola düzen kullanır; satranç tahtası, koordinatlar ve hamle notasyonu yön değiştirmez. Dil tercihi profilde saklanır. Çeviriler lib/locales altında aynı 371 mesaj kimliğini kullanır; Türkçe/İngilizce dışındaki dil paketleri ilk seçimde yüklenir.
+Menüler, profil, liderlik tablosu, oyun sonuçları, taktik açıklamaları ve dersler çevrilir. Ülke adları seçilen dile göre gösterilir. Arapça, Farsça, İbranice ve Urduca sağdan sola düzen kullanır; satranç tahtası, koordinatlar ve hamle notasyonu yön değiştirmez. Dil tercihi profilde saklanır. Çeviriler lib/locales altında aynı 381 mesaj kimliğini kullanır; Türkçe/İngilizce dışındaki dil paketleri ilk seçimde yüklenir.
 
 ## Çalıştırma
 
@@ -75,3 +75,8 @@ Motor performans için bu yerel türevin `_moves`, `_makeMove`, `_undoMove` ve k
 Hesap başlangıcı: Ad, soyad ve ülke ilk ekranda girilip Devam et seçilir. Dil arayüz tercihidir. Sunucu yalnızca bu ad, soyad ve ülke eşleşmesinin varlığını döndürür (ağ başına 15 dakikada 30 sorgu). Hesap varsa kod alanı açılır; yoksa aynı bilgilerle yeni hesap oluşturma onayı gösterilir. Ad, soyad veya ülke değişirse kontrol sıfırlanır; eşzamanlı kayıt çakışması kodla girişe yönlendirir.
 
 0004 migration mevcut hesapları değiştirmeden tekillik indeksini (login_key, country) yapar. Ülke değişikliği mevcut giriş koduyla doğrulanır. Aynı ad-soyad farklı ülkelerde ayrı hesap açabilir.
+
+
+## Yönetici paneli
+Sunucudaki POYCHESS_ADMIN_ID yalnızca site sahibinin seçtiği hesabın sabit kimliğine ayarlanır. Kullanıcı adı, profil isteği veya tarayıcı rol alanı yetki vermez. Değer ayarlanmamışsa yönetici API kapalıdır. Ayarlar içindeki yönetici paneli 25 kişilik sayfalar ve isim araması sunar; özel soyad veya giriş kodlarını listelemez. Her silme için yönetici oturumu, güncel 6 haneli kod ve açık onay gerekir. Kendi hesabını bu panelden silemez; kendi profilindeki hesap silme akışını kullanır. Silme atomik olarak oturumları ve oda erişimini iptal eder, adları anonimleştirir, devam eden maçları puansız kapatır. Tamamlanmış maçlardaki rakip puanları korunur. admin_actions yalnızca işlemin kimliğini, yönetici/hedef hesap kimliklerini ve zamanını tutar.
+Yerel yönetici testleri yalnızca .dev.vars içindeki POYCHESS_ADMIN_ID=00000000-0000-4000-8000-000000000099 test kimliğiyle çalışır. Bu kimliği üretime taşımayın. tests/admin-players.test.mjs ve tests/delete-account.test.mjs birlikte, --test-concurrency=1 ile çalıştırılır. 0005_plain_luminals.sql yalnızca admin_actions tablosunu ekler.

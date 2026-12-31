@@ -3,7 +3,7 @@ import { eloChange, resultScore } from './ratings';
 export type PlayerRow = {id:string;token_hash:string;display_name:string;surname:string;login_key:string|null;code_digest:string|null;password_hash:string|null;country:string;language:Language;rating:number;games:number;wins:number;draws:number;losses:number;rating_version:number;created_at:number};
 export const tokenHash=async(value:string)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))).map(b=>b.toString(16).padStart(2,'0')).join('');
 // This is the owner's profile view. Public standings use a separate allowlist.
-export const publicPlayer=(p:PlayerRow):Profile=>({id:p.id,displayName:p.display_name,surname:p.surname,hasLoginCode:!!p.password_hash,country:p.country,language:p.language,rating:p.rating,games:p.games,wins:p.wins,draws:p.draws,losses:p.losses});
+export const publicPlayer=(p:PlayerRow,adminId?:string):Profile=>({isAdmin:!!adminId&&p.id===adminId,id:p.id,displayName:p.display_name,surname:p.surname,hasLoginCode:!!p.password_hash,country:p.country,language:p.language,rating:p.rating,games:p.games,wins:p.wins,draws:p.draws,losses:p.losses});
 export async function authenticatedPlayer(db:D1Database, request:Request) {
   const token=request.headers.get('X-Profile-Token');
   if(!token||token.length>100)return null;

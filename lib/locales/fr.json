@@ -369,5 +369,15 @@
   "m367": "Votre profil de joueur et votre classement Elo vous suivent sur tous vos appareils. L’historique des parties et la progression tactique sont enregistrés sur cet appareil.",
   "m368": "Niveau du bot",
   "m369": "Continuer",
-  "m370": "Vérification…"
+  "m370": "Vérification…",
+  "m371": "Administration",
+  "m372": "Rechercher un joueur",
+  "m373": "Ce compte sera supprimé définitivement. Toutes les sessions seront fermées et les parties en cours seront arrêtées sans changement de classement. Cette action est irréversible.",
+  "m374": "Compte supprimé.",
+  "m375": "Un accès administrateur est nécessaire.",
+  "m376": "Chargement des joueurs…",
+  "m377": "Aucun joueur trouvé.",
+  "m378": "Supprimer le compte sélectionné",
+  "m379": "Page précédente",
+  "m380": "Page suivante"
 }

@@ -36,3 +36,10 @@ export const ratingResults = sqliteTable('rating_results', {
   whiteAfter: integer('white_after').notNull(), blackAfter: integer('black_after').notNull(),
   score: integer('score').notNull(), createdAt: integer('created_at').notNull(),
 });
+
+// No foreign keys: retain a minimal moderation record after either account is deleted.
+export const adminActions = sqliteTable('admin_actions', {
+  id: text('id').primaryKey(), actorId: text('actor_id').notNull(),
+  targetId: text('target_id').notNull(), action: text('action').notNull(),
+  createdAt: integer('created_at').notNull(),
+});

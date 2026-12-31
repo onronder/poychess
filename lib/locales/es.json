@@ -369,5 +369,15 @@
   "m367": "Tu perfil de jugador y tu puntuación Elo te acompañan en todos tus dispositivos. El historial de partidas y el progreso en tácticas se guardan en este dispositivo.",
   "m368": "Nivel del bot",
   "m369": "Continuar",
-  "m370": "Comprobando…"
+  "m370": "Comprobando…",
+  "m371": "Panel de administración",
+  "m372": "Buscar jugador",
+  "m373": "Esta cuenta se eliminará permanentemente. Se cerrarán todas las sesiones y las partidas en curso sin cambios de puntuación. No se puede deshacer.",
+  "m374": "Cuenta eliminada.",
+  "m375": "Se requiere acceso de administrador.",
+  "m376": "Cargando jugadores…",
+  "m377": "No se encontraron jugadores.",
+  "m378": "Eliminar cuenta seleccionada",
+  "m379": "Página anterior",
+  "m380": "Página siguiente"
 }

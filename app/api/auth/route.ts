@@ -38,7 +38,7 @@ export async function POST(request:Request){
       ]);
       const current=await env.DB.prepare('SELECT * FROM players WHERE id=?').bind(player!.id).first<PlayerRow>();
       if(!current)return json({error:'Bilgilerin veya giriş kodun yanlış.'},401);
-      return json({profile:publicPlayer(current),token});
+      return json({profile:publicPlayer(current,env.POYCHESS_ADMIN_ID),token});
     }
     const player=await authenticatedPlayer(env.DB,request);
     if(!player)return json({error:'Oturumun sona erdi. Yeniden giriş yap.'},401);

@@ -369,5 +369,15 @@
   "m367": "Your player profile and Elo rating stay with you across devices. Game history and tactics progress are stored on this device.",
   "m368": "Bot level",
   "m369": "Continue",
-  "m370": "Checking…"
+  "m370": "Checking…",
+  "m371": "Admin panel",
+  "m372": "Find player",
+  "m373": "This account will be permanently deleted. All sessions will end and ongoing games will close without rating changes. This cannot be undone.",
+  "m374": "Account deleted.",
+  "m375": "Administrator access is required.",
+  "m376": "Loading players…",
+  "m377": "No players found.",
+  "m378": "Delete selected account",
+  "m379": "Previous page",
+  "m380": "Next page"
 }
