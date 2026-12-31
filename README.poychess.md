@@ -70,4 +70,6 @@ Oda testleri çalışan 127.0.0.1:5173 sunucusunu ve yerel D1 veritabanını kul
 
 Motor performans için bu yerel türevin `_moves`, `_makeMove`, `_undoMove` ve konum sayacı işlevlerini kullanır. Motor testleri normal ve süreyle kesilen aramalardan sonra tahta, rok, geçerken alma, terfi ve tekrar sayaçlarının korunduğunu doğrular. Bu arayüzler değişirse motor adaptörünü de güncelleyin.
 
-Hesap başlangıcı: Ad ve soyad girilip Devam et seçilir. Sunucu yalnızca bu tam ad eşleşmesinin varlığını döndürür (ağ başına 15 dakikada 30 sorgu). Hesap varsa kod alanı açılır; yoksa ülke seçilerek yeni hesap oluşturulur. Ad değişirse kontrol sıfırlanır; eşzamanlı kayıt çakışması kodla girişe yönlendirir.
+Hesap başlangıcı: Ad, soyad ve ülke ilk ekranda girilip Devam et seçilir. Dil arayüz tercihidir. Sunucu yalnızca bu ad, soyad ve ülke eşleşmesinin varlığını döndürür (ağ başına 15 dakikada 30 sorgu). Hesap varsa kod alanı açılır; yoksa aynı bilgilerle yeni hesap oluşturma onayı gösterilir. Ad, soyad veya ülke değişirse kontrol sıfırlanır; eşzamanlı kayıt çakışması kodla girişe yönlendirir.
+
+0004 migration mevcut hesapları değiştirmeden tekillik indeksini (login_key, country) yapar. Ülke değişikliği mevcut giriş koduyla doğrulanır. Aynı ad-soyad farklı ülkelerde ayrı hesap açabilir.

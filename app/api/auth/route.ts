@@ -11,24 +11,25 @@ export async function POST(request:Request){
     let body;try{body=JSON.parse(raw);}catch{return json({error:'Geçersiz istek.'},400);}
     if(!body||typeof body!=='object')return json({error:'Geçersiz istek.'},400);
     if(body.action==='check-account'){
-      const name=validateProfile({displayName:body.displayName,country:'TR',language:'tr'});
+      const name=validateProfile({displayName:body.displayName,country:body.country,language:'tr'});
       const surname=cleanSurname(body.surname??'');
-      if(!name||surname===null)return json({error:'Ad, soyad veya giriş kodu yanlış.'},400);
+      if(!name||surname===null)return json({error:'Bilgilerin veya giriş kodun yanlış.'},400);
       if(!await networkLimit(env.DB,request,'account-check',30))return json({error:'Çok fazla deneme yaptın. 15 dakika sonra tekrar dene.'},429);
-      const found=await env.DB.prepare('SELECT id FROM players WHERE login_key=?').bind(loginKey(name.displayName,surname)).first();
+      const found=await env.DB.prepare('SELECT id FROM players WHERE login_key=? AND country=?').bind(loginKey(name.displayName,surname),name.country).first();
       // Only reveal whether this exact identity exists; never return profile data or a session.
       return json({exists:!!found});
     }
     if(body.action==='login'){
       if(!validCode(body.code))return json({error:'Giriş kodu tam 6 rakam olmalı.'},400);
+      const identity=validateProfile({displayName:body.displayName,country:body.country,language:'tr'});
       const surname=cleanSurname(body.surname??'');
-      if(typeof body.displayName!=='string'||body.displayName.length>24||surname===null)return json({error:'Ad, soyad veya giriş kodu yanlış.'},401);
+      if(!identity||typeof body.displayName!=='string'||body.displayName.length>24||surname===null)return json({error:'Bilgilerin veya giriş kodun yanlış.'},401);
       if(!await networkLimit(env.DB,request,'login',100))return json({error:'Çok fazla deneme yaptın. 15 dakika sonra tekrar dene.'},429);
       const key=loginKey(body.displayName,surname);
-      const player=await env.DB.prepare('SELECT * FROM players WHERE login_key=?').bind(key).first<PlayerRow>();
-      const bucket=player?'account:'+player.id:'unknown:'+await tokenHash(key);
+      const player=await env.DB.prepare('SELECT * FROM players WHERE login_key=? AND country=?').bind(key,identity.country).first<PlayerRow>();
+      const bucket=player?'account:'+player.id:'unknown:'+await tokenHash(key+':'+identity.country);
       if(!await consumeLimit(env.DB,bucket,6))return json({error:'Çok fazla deneme yaptın. 15 dakika sonra tekrar dene.'},429);
-      if(!await verifyCode(player,body.code,env.POYCHESS_CODE_KEY))return json({error:'Ad, soyad veya giriş kodu yanlış.'},401);
+      if(!await verifyCode(player,body.code,env.POYCHESS_CODE_KEY))return json({error:'Bilgilerin veya giriş kodun yanlış.'},401);
       await settlePendingRatings(env.DB,player!.id);
       const token=await createSession(env.DB,player!.id);
       await env.DB.batch([
@@ -36,7 +37,7 @@ export async function POST(request:Request){
         env.DB.prepare('DELETE FROM player_sessions WHERE expires_at<?').bind(Date.now()),
       ]);
       const current=await env.DB.prepare('SELECT * FROM players WHERE id=?').bind(player!.id).first<PlayerRow>();
-      if(!current)return json({error:'Ad, soyad veya giriş kodu yanlış.'},401);
+      if(!current)return json({error:'Bilgilerin veya giriş kodun yanlış.'},401);
       return json({profile:publicPlayer(current),token});
     }
     const player=await authenticatedPlayer(env.DB,request);

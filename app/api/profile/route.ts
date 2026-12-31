@@ -26,13 +26,13 @@ export async function POST(request:Request) {
     const surname=cleanSurname(parsed.surname??existing?.surname??'');
     if(surname===null)return json({error:'Soyadını en fazla 40 karakter olarak gir.'},400);
     const key=loginKey(values.displayName,surname);
-    if(existing?.password_hash&&key!==existing.login_key){
-      if(!validCode(parsed.currentCode))return json({error:'Adını veya soyadını değiştirmek için mevcut giriş kodunu gir.'},400);
+    if(existing?.password_hash&&(key!==existing.login_key||values.country!==existing.country)){
+      if(!validCode(parsed.currentCode))return json({error:'Profil bilgilerini değiştirmek için mevcut giriş kodunu gir.'},400);
       if(!await networkLimit(env.DB,request,'login',100)||!await consumeLimit(env.DB,'account:'+existing.id,6))return json({error:'Çok fazla deneme yaptın. 15 dakika sonra tekrar dene.'},429);
-      if(!await verifyCode(existing,parsed.currentCode,env.POYCHESS_CODE_KEY))return json({error:'Ad, soyad veya giriş kodu yanlış.'},401);
+      if(!await verifyCode(existing,parsed.currentCode,env.POYCHESS_CODE_KEY))return json({error:'Bilgilerin veya giriş kodun yanlış.'},401);
       await env.DB.prepare('DELETE FROM auth_limits WHERE key=?').bind('account:'+existing.id).run();
     }
-    if(await env.DB.prepare('SELECT id FROM players WHERE login_key=? AND id<>?').bind(key,existing?.id||'').first())return json({error:'Bu ad ve soyadla bir hesap var. 6 haneli kodunla giriş yap.'},409);
+    if(await env.DB.prepare('SELECT id FROM players WHERE login_key=? AND country=? AND id<>?').bind(key,values.country,existing?.id||'').first())return json({error:'Bu bilgilerle bir hesap var. 6 haneli kodunla giriş yap.'},409);
     if(existing){
       const code=existing.password_hash?null:await createCode(env.DB,env.POYCHESS_CODE_KEY);
       await env.DB.prepare('UPDATE players SET display_name=?,surname=?,country=?,language=?,login_key=?,code_digest=COALESCE(?,code_digest),password_hash=COALESCE(?,password_hash) WHERE id=?')
@@ -53,7 +53,7 @@ export async function POST(request:Request) {
       }catch(error){if(String(error).includes('code_digest'))continue;throw error;}
     }
     throw new Error('Code allocation unavailable');
-  }catch(error){return json({error:String(error).includes('login_key')?'Bu ad ve soyadla bir hesap var. 6 haneli kodunla giriş yap.':'Profil kaydedilemedi. Tekrar dene.'},String(error).includes('login_key')?409:503);}
+  }catch(error){return json({error:String(error).includes('login_key')?'Bu bilgilerle bir hesap var. 6 haneli kodunla giriş yap.':'Profil kaydedilemedi. Tekrar dene.'},String(error).includes('login_key')?409:503);}
 }
 
 export async function DELETE(request:Request) {

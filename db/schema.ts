@@ -1,14 +1,14 @@
-import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { uniqueIndex, index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 export const players = sqliteTable('players', {
   id: text('id').primaryKey(), tokenHash: text('token_hash').notNull().unique(),
   displayName: text('display_name').notNull(), country: text('country').notNull(), language: text('language').notNull(),
   codeDigest: text('code_digest').unique(), surname: text('surname').notNull().default(''),
-  loginKey: text('login_key').unique(), passwordHash: text('password_hash'),
+  loginKey: text('login_key'), passwordHash: text('password_hash'),
   // Preserve migration 0002's historical default; profile creation explicitly uses INITIAL_RATING (100).
   rating: integer('rating').notNull().default(1200), games: integer('games').notNull().default(0),
   wins: integer('wins').notNull().default(0), draws: integer('draws').notNull().default(0), losses: integer('losses').notNull().default(0),
   ratingVersion: integer('rating_version').notNull().default(0), createdAt: integer('created_at').notNull(),
-}, table => [index('players_leaderboard_idx').on(table.rating,table.games)]);
+}, table => [index('players_leaderboard_idx').on(table.rating,table.games),uniqueIndex('players_identity_country_unique').on(table.loginKey,table.country)]);
 export const playerSessions = sqliteTable('player_sessions', {
   tokenHash: text('token_hash').primaryKey(), playerId: text('player_id').notNull().references(()=>players.id),
   expiresAt: integer('expires_at').notNull(),
