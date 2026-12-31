@@ -323,5 +323,17 @@
   "m321": "{color} won by resignation.",
   "m322": "{color} won. You resigned.",
   "m323": "Level {level}",
-  "m324": "The game has changed. Try again."
+  "m324": "The game has changed. Try again.",
+  "m325": "Delete account",
+  "m326": "Delete your account?",
+  "m327": "Your profile, Elo rating and game data on this device will be permanently deleted. Your opponents keep their ratings from completed games. This cannot be undone.",
+  "m328": "I confirm the deletion.",
+  "m329": "Yes, delete my account",
+  "m330": "Deleting…",
+  "m331": "Your account could not be deleted. Try again.",
+  "m332": "Finish or resign from your ongoing online game first.",
+  "m333": "Deleted player",
+  "m334": "Account deletion confirmation is required.",
+  "m335": "Room closed.",
+  "m336": "Your game results are being processed. Try again shortly."
 }

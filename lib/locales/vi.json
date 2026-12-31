@@ -323,5 +323,17 @@
   "m321": "{color} thắng do đối thủ xin thua.",
   "m322": "{color} thắng. Bạn đã xin thua.",
   "m323": "Cấp độ {level}",
-  "m324": "Ván đấu đã thay đổi. Hãy thử lại."
+  "m324": "Ván đấu đã thay đổi. Hãy thử lại.",
+  "m325": "Xóa tài khoản",
+  "m326": "Xóa tài khoản của bạn?",
+  "m327": "Hồ sơ, điểm Elo và dữ liệu ván đấu trên thiết bị này sẽ bị xóa vĩnh viễn. Đối thủ vẫn giữ điểm từ các ván đã hoàn tất. Không thể hoàn tác thao tác này.",
+  "m328": "Tôi xác nhận việc xóa.",
+  "m329": "Có, xóa tài khoản của tôi",
+  "m330": "Đang xóa…",
+  "m331": "Không thể xóa tài khoản của bạn. Hãy thử lại.",
+  "m332": "Hãy hoàn tất hoặc xin thua ván trực tuyến đang diễn ra trước.",
+  "m333": "Người chơi đã xóa",
+  "m334": "Cần xác nhận xóa tài khoản.",
+  "m335": "Phòng đã đóng.",
+  "m336": "Kết quả ván đấu của bạn đang được xử lý. Hãy thử lại sau ít phút."
 }

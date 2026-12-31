@@ -323,5 +323,17 @@
   "m321": "{color} vyhrál vzdáním soupeře.",
   "m322": "{color} vyhrál. Vzdáváš partii.",
   "m323": "Úroveň {level}",
-  "m324": "Partie se změnila. Zkus to znovu."
+  "m324": "Partie se změnila. Zkus to znovu.",
+  "m325": "Smazat účet",
+  "m326": "Smazat tvůj účet?",
+  "m327": "Tvůj profil, hodnocení Elo a data partií na tomto zařízení budou trvale smazány. Soupeřům zůstane hodnocení z dokončených partií. Tuto akci nelze vrátit zpět.",
+  "m328": "Potvrzuji smazání.",
+  "m329": "Ano, smazat můj účet",
+  "m330": "Mazání…",
+  "m331": "Tvůj účet se nepodařilo smazat. Zkus to znovu.",
+  "m332": "Nejprve dokonči nebo vzdej svou probíhající online partii.",
+  "m333": "Smazaný hráč",
+  "m334": "Je nutné potvrdit smazání účtu.",
+  "m335": "Místnost uzavřena.",
+  "m336": "Výsledky tvé partie se zpracovávají. Zkus to za chvíli."
 }

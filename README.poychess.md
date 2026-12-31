@@ -22,11 +22,15 @@
 - Giriş parolası yoktur: rastgele oyuncu anahtarı tarayıcıda saklanır, sunucu yalnızca özetini tutar. Yenileme aynı profili korur; tarayıcı verileri silinirse veya başka cihaz kullanılırsa yeni profil gerekir. Kimlik doğrulamalı hesap kurtarma ve cihazlar arası profil taşıma henüz yoktur. Oda koduyla iki cihazdan maç oynamak çalışır.
 - Bu topluluk sıralamasıdır; bir kişinin farklı tarayıcılarda yeni profiller açmasını veya harici motor kullanmasını tespit eden bir sistem içermez.
 
+## Hesap silme
+
+Ayarlar → Oyuncu profili → Hesabı sil yolunda onay kutusu ve ayrı silme düğmesi bulunur. Kimliği doğrulanmış DELETE /api/profile isteği ve confirm: true gerekir. Aktif çevrim içi oyun varsa önce bitirilir veya terk edilir; bekleyen maç sonuçları işlenmeden hesap silinmez. Tek D1 batch içinde oyuncu/sonuç kayıtları kaldırılır, oda adları anonimleştirilir, oyuncu bağlantıları ve oda erişim anahtarları iptal edilir. Rakiplerin önceden kazanılmış puanları korunur; bekleme odaları kapatılır. Başarılı yanıttan sonra bu tarayıcıdaki PoyChess verileri temizlenir ve başlangıç ekranı açılır. Başka cihazlarda önceden kaydedilmiş geçmiş kopyaları uzaktan silinmez.
+
 ## Desteklenen 32 dil
 
 Türkçe, İngilizce, İspanyolca, Fransızca, Almanca, İtalyanca, Portekizce, Rusça, Ukraynaca, Arapça, Farsça, İbranice, Hintçe, Bengalce, Urduca, Basitleştirilmiş Çince, Geleneksel Çince, Japonca, Korece, Endonezce, Malayca, Vietnamca, Tayca, Felemenkçe, Lehçe, Romence, Macarca, Çekçe, İsveççe, Danca, Norveççe ve Fince.
 
-Menüler, profil, liderlik tablosu, oyun sonuçları, taktik açıklamaları ve dersler çevrilir. Ülke adları seçilen dile göre gösterilir. Arapça, Farsça, İbranice ve Urduca sağdan sola düzen kullanır; satranç tahtası, koordinatlar ve hamle notasyonu yön değiştirmez. Dil tercihi profilde saklanır. Çeviriler lib/locales altında aynı 325 mesaj kimliğini kullanır; Türkçe/İngilizce dışındaki dil paketleri ilk seçimde yüklenir.
+Menüler, profil, liderlik tablosu, oyun sonuçları, taktik açıklamaları ve dersler çevrilir. Ülke adları seçilen dile göre gösterilir. Arapça, Farsça, İbranice ve Urduca sağdan sola düzen kullanır; satranç tahtası, koordinatlar ve hamle notasyonu yön değiştirmez. Dil tercihi profilde saklanır. Çeviriler lib/locales altında aynı 337 mesaj kimliğini kullanır; Türkçe/İngilizce dışındaki dil paketleri ilk seçimde yüklenir.
 
 ## Çalıştırma
 
@@ -50,7 +54,7 @@ npx tsc --noEmit
 node --test tests/locales.test.mjs
 node --test tests/rules.test.mjs
 node --test tests/engine.test.mjs
-node --test tests/rooms.test.mjs tests/ratings.test.mjs
+node --test tests/rooms.test.mjs tests/ratings.test.mjs tests/delete-account.test.mjs
 ```
 
 Oda testleri çalışan 127.0.0.1:5173 sunucusunu ve yerel D1 veritabanını kullanır. Kota ve saat sınır durumlarını hızlı test etmek için yalnızca oluşturduğu test odalarının yerel kayıtlarını düzenler. Üretim sunucusunda çalışmaz.

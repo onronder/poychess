@@ -323,5 +323,17 @@
   "m321": "{color} wint door opgave.",
   "m322": "{color} wint. Je hebt opgegeven.",
   "m323": "Niveau {level}",
-  "m324": "De partij is gewijzigd. Probeer opnieuw."
+  "m324": "De partij is gewijzigd. Probeer opnieuw.",
+  "m325": "Account verwijderen",
+  "m326": "Je account verwijderen?",
+  "m327": "Je profiel, Elo-rating en partijgegevens op dit apparaat worden permanent verwijderd. Je tegenstanders behouden hun ratings uit afgeronde partijen. Dit kan niet ongedaan worden gemaakt.",
+  "m328": "Ik bevestig de verwijdering.",
+  "m329": "Ja, verwijder mijn account",
+  "m330": "Verwijderen…",
+  "m331": "Je account kon niet worden verwijderd. Probeer opnieuw.",
+  "m332": "Rond eerst je lopende onlinepartij af of geef op.",
+  "m333": "Verwijderde speler",
+  "m334": "Je moet de verwijdering van je account bevestigen.",
+  "m335": "Kamer gesloten.",
+  "m336": "Je partijresultaten worden verwerkt. Probeer het zo opnieuw."
 }

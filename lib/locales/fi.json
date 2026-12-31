@@ -323,5 +323,17 @@
   "m321": "{color} voitti vastustajan luovutettua.",
   "m322": "{color} voitti. Luovutit.",
   "m323": "Taso {level}",
-  "m324": "Peli on muuttunut. Yritä uudelleen."
+  "m324": "Peli on muuttunut. Yritä uudelleen.",
+  "m325": "Poista tili",
+  "m326": "Poistetaanko tilisi?",
+  "m327": "Profiilisi, Elo-lukusi ja tällä laitteella olevat pelitietosi poistetaan pysyvästi. Vastustajiesi päättyneistä peleistä saamat vahvuusluvut säilyvät. Tätä ei voi perua.",
+  "m328": "Vahvistan poistamisen.",
+  "m329": "Kyllä, poista tilini",
+  "m330": "Poistetaan…",
+  "m331": "Tiliäsi ei voitu poistaa. Yritä uudelleen.",
+  "m332": "Päätä tai luovuta käynnissä oleva verkkopelisi ensin.",
+  "m333": "Poistettu pelaaja",
+  "m334": "Tilin poistaminen on vahvistettava.",
+  "m335": "Huone suljettiin.",
+  "m336": "Peliesi tuloksia käsitellään. Yritä hetken kuluttua uudelleen."
 }

@@ -323,5 +323,17 @@
   "m321": "{color} ont gagné par abandon.",
   "m322": "{color} ont gagné. Vous avez abandonné.",
   "m323": "Niveau {level}",
-  "m324": "La partie a changé. Réessayez."
+  "m324": "La partie a changé. Réessayez.",
+  "m325": "Supprimer le compte",
+  "m326": "Supprimer votre compte ?",
+  "m327": "Votre profil, votre classement Elo et les données de partie sur cet appareil seront définitivement supprimés. Vos adversaires conservent les points obtenus lors des parties terminées. Cette action est irréversible.",
+  "m328": "Je confirme la suppression.",
+  "m329": "Oui, supprimer mon compte",
+  "m330": "Suppression…",
+  "m331": "Impossible de supprimer votre compte. Réessayez.",
+  "m332": "Terminez ou abandonnez d’abord votre partie en ligne en cours.",
+  "m333": "Joueur supprimé",
+  "m334": "La suppression du compte doit être confirmée.",
+  "m335": "Salon fermé.",
+  "m336": "Les résultats de votre partie sont en cours de traitement. Réessayez dans un instant."
 }

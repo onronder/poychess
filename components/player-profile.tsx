@@ -1,17 +1,21 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { languages, languageDirection } from '@/lib/languages';
 import { translate } from '@/lib/i18n';
-import { ChevronDown, Globe2, ShieldCheck, Swords } from 'lucide-react';
+import { ChevronDown, Globe2, ShieldCheck, Swords, Trash2 } from 'lucide-react';
 import { countries, countryName, countryFlag, type Language, type Profile } from '@/lib/profile';
-export default function PlayerProfile({profile,language,onLanguage,onSaved,onCancel,languageLoading=false,errorMessage=''}:{profile:Profile|null;language:Language;onLanguage:(language:Language)=>void;onSaved:(profile:Profile)=>void;onCancel?:()=>void;languageLoading?:boolean;errorMessage?:string}) {
+export default function PlayerProfile({profile,language,onLanguage,onSaved,onCancel,onDeleted,languageLoading=false,errorMessage=''}:{profile:Profile|null;language:Language;onLanguage:(language:Language)=>void;onSaved:(profile:Profile)=>void;onCancel?:()=>void;onDeleted?:()=>void;languageLoading?:boolean;errorMessage?:string}) {
   const t=(text:string)=>translate(text,language);
   const [name,setName]=useState(profile?.displayName||'');
   const [surname,setSurname]=useState(()=>typeof window==='undefined'?'':localStorage.getItem('poychess-family-name')||'');
   const [country,setCountry]=useState(profile?.country||'');
   const [busy,setBusy]=useState(false),[error,setError]=useState('');
+  const [confirmDelete,setConfirmDelete]=useState(false),[deleteChecked,setDeleteChecked]=useState(false),[deleting,setDeleting]=useState(false),[deleteError,setDeleteError]=useState('');
+  const cancelDelete=useRef<HTMLButtonElement>(null);
+  useEffect(()=>{if(confirmDelete)cancelDelete.current?.focus();},[confirmDelete]);
   const choices=useMemo(()=>countries.map(code=>({code,name:countryName(code,language)})).sort((a,b)=>a.name.localeCompare(b.name,language)),[language]);
   async function save(event:React.FormEvent) {
+    if(deleting){event.preventDefault();return;}
     event.preventDefault();setBusy(true);setError('');
     try {
       const token=localStorage.getItem('poychess-profile-token')||'';
@@ -25,6 +29,16 @@ export default function PlayerProfile({profile,language,onLanguage,onSaved,onCan
       onSaved(data.profile);
     }catch(e){setError(e instanceof Error?e.message:(t("Bağlantı kurulamadı. Tekrar dene.")));}finally{setBusy(false);}
   }
+  async function deleteAccount(){
+    if(!profile||!onDeleted||!deleteChecked||busy||deleting)return;
+    setDeleting(true);setDeleteError('');
+    try{
+      const response=await fetch('/api/profile',{method:'DELETE',headers:{'Content-Type':'application/json','X-Profile-Token':localStorage.getItem('poychess-profile-token')||''},body:JSON.stringify({confirm:true})});
+      const data=await response.json() as {deleted?:boolean;error?:string};
+      if(!response.ok||!data.deleted)throw new Error(data.error||'Hesap silinemedi. Tekrar dene.');
+      onDeleted();
+    }catch(e){setDeleteError(e instanceof Error?e.message:'Hesap silinemedi. Tekrar dene.');setDeleting(false);}
+  }
   return <section dir={languageDirection(language)} className={onCancel?'profile-editor':'welcome-screen'}>
     {!onCancel&&<div className="welcome-story"><a href="/" className="welcome-brand">♞ poy<span>chess</span></a><span className="eyebrow">{t("YENİ HAMLELERİN BURADA BAŞLIYOR")}</span><h1><>{t('Senin tahtan.')}<br/>{t('Senin hikâyen.')}</></h1><p>{t("Arkadaşlarınla oyna, PoyBot’a meydan oku ve liderlik tablosunda kendi yerini bul.")}</p><div className="welcome-chess" aria-hidden="true"><span>♜</span><span>♞</span><span>♝</span><span>♛</span><span>♚</span><span>♝</span><span>♞</span><span>♜</span></div><div className="welcome-stats"><div><strong>100</strong><span>{t("Başlangıç Elo’su")}</span></div><div><strong>2</strong><span>{t("Cihaz, aynı oyun")}</span></div><div><strong>∞</strong><span>{t("Yeni olasılık")}</span></div></div></div>}
     <form className="profile-form" onSubmit={save}>
@@ -35,9 +49,19 @@ export default function PlayerProfile({profile,language,onLanguage,onSaved,onCan
       <label htmlFor="profile-surname">{t("Soyadın (isteğe bağlı)")}</label><input id="profile-surname" maxLength={40} autoComplete="off" value={surname} onChange={e=>setSurname(e.target.value)} placeholder={t("Boş bırakabilirsin")}/>
       <p className="profile-privacy"><ShieldCheck size={18}/><span>{t("Adın veya takma adın ve ülken herkese görünür. Soyadın yalnızca bu cihazda kalır, sunucuya gönderilmez. Gerçek adını kullanman gerekmez.")}</span></p>
       {(error||errorMessage)&&<p className="error-text" role="alert">{t(error||errorMessage)}</p>}
-      <button className="primary-button" disabled={busy||languageLoading} type="submit"><Swords size={19}/>{busy?(t("Kaydediliyor…")):onCancel?(t("Profili kaydet")):(t("PoyChess’e katıl"))}</button>
-      {onCancel&&<button type="button" className="text-button" onClick={onCancel}>{t("Vazgeç")}</button>}
+      <button className="primary-button" disabled={busy||languageLoading||deleting} type="submit"><Swords size={19}/>{busy?(t("Kaydediliyor…")):onCancel?(t("Profili kaydet")):(t("PoyChess’e katıl"))}</button>
+      {onCancel&&<button type="button" className="text-button" disabled={deleting} onClick={onCancel}>{t("Vazgeç")}</button>}
       <p className="profile-device-note">{t("Elo’n çevrim içi saklanır. Bu tarayıcı oyuncu kimliğini hatırlar; tarayıcı verilerini silmek veya farklı cihaz kullanmak ayrı bir profil oluşturur.")}</p>
+      {profile&&onDeleted&&<div className="delete-account-section">
+        {!confirmDelete?<button type="button" className="delete-account-link" disabled={busy||languageLoading} onClick={()=>{setDeleteError('');setDeleteChecked(false);setConfirmDelete(true);}}><Trash2 size={18}/>{t('Hesabı sil')}</button>:<div className="delete-account-confirm" role="group" aria-labelledby="delete-account-title" aria-describedby="delete-account-description" aria-busy={deleting}>
+          <h3 id="delete-account-title">{t('Hesabını silmek istiyor musun?')}</h3>
+          <p id="delete-account-description">{t('Profilin, Elo puanın ve bu cihazdaki oyun verilerin kalıcı olarak silinir. Tamamlanan maçlarda rakiplerinin puanları korunur. Bu işlem geri alınamaz.')}</p>
+          <p>{t('Önce devam eden çevrim içi maçını bitir veya terk et.')}</p>
+          <label className="delete-account-check"><input type="checkbox" checked={deleteChecked} disabled={deleting} onChange={e=>setDeleteChecked(e.target.checked)}/><span>{t('Silmeyi onaylıyorum.')}</span></label>
+          {deleteError&&<p className="error-text" role="alert">{t(deleteError)}</p>}
+          <div className="delete-account-actions"><button ref={cancelDelete} type="button" className="secondary-button" disabled={deleting} onClick={()=>setConfirmDelete(false)}>{t('Vazgeç')}</button><button type="button" className="danger-button" disabled={!deleteChecked||deleting||busy||languageLoading} onClick={deleteAccount}>{t(deleting?'Siliniyor…':'Evet, hesabımı sil')}</button></div>
+        </div>}
+      </div>}
     </form>
   </section>;
 }

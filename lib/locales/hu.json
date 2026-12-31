@@ -323,5 +323,17 @@
   "m321": "{color} feladással győzött.",
   "m322": "{color} győzött. Feladtad.",
   "m323": "{level}. szint",
-  "m324": "A játszma megváltozott. Próbáld újra."
+  "m324": "A játszma megváltozott. Próbáld újra.",
+  "m325": "Fiók törlése",
+  "m326": "Törlöd a fiókodat?",
+  "m327": "A profilod, az Élő-pontod és az ezen az eszközön tárolt játszmaadataid véglegesen törlődnek. Ellenfeleid megtartják a befejezett játszmákból származó pontszámaikat. Ez nem vonható vissza.",
+  "m328": "Megerősítem a törlést.",
+  "m329": "Igen, törlöm a fiókomat",
+  "m330": "Törlés…",
+  "m331": "A fiókodat nem sikerült törölni. Próbáld újra.",
+  "m332": "Előbb fejezd be vagy add fel a folyamatban lévő online játszmádat.",
+  "m333": "Törölt játékos",
+  "m334": "A fiók törlését meg kell erősítened.",
+  "m335": "A szoba bezárult.",
+  "m336": "A játszmád eredményeinek feldolgozása folyamatban van. Próbáld újra hamarosan."
 }

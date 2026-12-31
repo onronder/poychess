@@ -323,5 +323,17 @@
   "m321": "{color} vann genom uppgivning.",
   "m322": "{color} vann. Du gav upp.",
   "m323": "Nivå {level}",
-  "m324": "Partiet har ändrats. Försök igen."
+  "m324": "Partiet har ändrats. Försök igen.",
+  "m325": "Radera konto",
+  "m326": "Radera ditt konto?",
+  "m327": "Din profil, ditt Elo-tal och dina speldata på den här enheten raderas permanent. Dina motståndare behåller sina ratingtal från avslutade partier. Detta går inte att ångra.",
+  "m328": "Jag bekräftar raderingen.",
+  "m329": "Ja, radera mitt konto",
+  "m330": "Raderar…",
+  "m331": "Ditt konto kunde inte raderas. Försök igen.",
+  "m332": "Avsluta eller ge upp ditt pågående nätparti först.",
+  "m333": "Raderad spelare",
+  "m334": "Raderingen av kontot måste bekräftas.",
+  "m335": "Rummet är stängt.",
+  "m336": "Dina spelresultat bearbetas. Försök snart igen."
 }

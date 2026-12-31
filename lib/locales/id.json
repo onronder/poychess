@@ -323,5 +323,17 @@
   "m321": "{color} menang karena lawan menyerah.",
   "m322": "{color} menang. Anda menyerah.",
   "m323": "Tingkat {level}",
-  "m324": "Permainan telah berubah. Coba lagi."
+  "m324": "Permainan telah berubah. Coba lagi.",
+  "m325": "Hapus akun",
+  "m326": "Hapus akun Anda?",
+  "m327": "Profil, peringkat Elo, dan data permainan di perangkat ini akan dihapus secara permanen. Lawan tetap memiliki peringkat dari permainan yang telah selesai. Tindakan ini tidak dapat dibatalkan.",
+  "m328": "Saya mengonfirmasi penghapusan.",
+  "m329": "Ya, hapus akun saya",
+  "m330": "Menghapus…",
+  "m331": "Akun Anda tidak dapat dihapus. Coba lagi.",
+  "m332": "Selesaikan atau menyerah dalam permainan daring yang sedang berlangsung terlebih dahulu.",
+  "m333": "Pemain yang dihapus",
+  "m334": "Konfirmasi penghapusan akun diperlukan.",
+  "m335": "Ruang ditutup.",
+  "m336": "Hasil permainan Anda sedang diproses. Coba sebentar lagi."
 }

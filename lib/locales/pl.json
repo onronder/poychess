@@ -323,5 +323,17 @@
   "m321": "{color} wygrywają przez poddanie.",
   "m322": "{color} wygrywają. Poddajesz partię.",
   "m323": "Poziom {level}",
-  "m324": "Partia się zmieniła. Spróbuj ponownie."
+  "m324": "Partia się zmieniła. Spróbuj ponownie.",
+  "m325": "Usuń konto",
+  "m326": "Usunąć Twoje konto?",
+  "m327": "Twój profil, ranking Elo i dane partii na tym urządzeniu zostaną trwale usunięte. Przeciwnicy zachowają swoje rankingi z zakończonych partii. Tej operacji nie można cofnąć.",
+  "m328": "Potwierdzam usunięcie.",
+  "m329": "Tak, usuń moje konto",
+  "m330": "Usuwanie…",
+  "m331": "Nie można usunąć konta. Spróbuj ponownie.",
+  "m332": "Najpierw zakończ lub poddaj trwającą partię online.",
+  "m333": "Usunięty gracz",
+  "m334": "Wymagane jest potwierdzenie usunięcia konta.",
+  "m335": "Pokój zamknięty.",
+  "m336": "Wyniki Twojej partii są przetwarzane. Spróbuj ponownie za chwilę."
 }

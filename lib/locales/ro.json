@@ -323,5 +323,17 @@
   "m321": "{color} a câștigat prin abandon.",
   "m322": "{color} a câștigat. Ai abandonat.",
   "m323": "Nivel {level}",
-  "m324": "Partida s-a schimbat. Încearcă din nou."
+  "m324": "Partida s-a schimbat. Încearcă din nou.",
+  "m325": "Șterge contul",
+  "m326": "Ștergi contul?",
+  "m327": "Profilul, evaluarea Elo și datele partidelor de pe acest dispozitiv vor fi șterse definitiv. Adversarii își păstrează evaluările din partidele încheiate. Această acțiune nu poate fi anulată.",
+  "m328": "Confirm ștergerea.",
+  "m329": "Da, șterge-mi contul",
+  "m330": "Se șterge…",
+  "m331": "Contul nu a putut fi șters. Încearcă din nou.",
+  "m332": "Mai întâi termină sau abandonează partida online în desfășurare.",
+  "m333": "Jucător șters",
+  "m334": "Este necesară confirmarea ștergerii contului.",
+  "m335": "Camera a fost închisă.",
+  "m336": "Rezultatele partidei tale sunt în curs de procesare. Încearcă din nou în scurt timp."
 }

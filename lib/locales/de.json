@@ -323,5 +323,17 @@
   "m321": "{color} gewinnt durch Aufgabe.",
   "m322": "{color} gewinnt. Du hast aufgegeben.",
   "m323": "Stufe {level}",
-  "m324": "Die Partie hat sich geändert. Versuche es erneut."
+  "m324": "Die Partie hat sich geändert. Versuche es erneut.",
+  "m325": "Konto löschen",
+  "m326": "Dein Konto löschen?",
+  "m327": "Dein Profil, deine Elo-Wertung und die Partiedaten auf diesem Gerät werden dauerhaft gelöscht. Deine Gegner behalten ihre Wertungen aus abgeschlossenen Partien. Dies kann nicht rückgängig gemacht werden.",
+  "m328": "Ich bestätige die Löschung.",
+  "m329": "Ja, mein Konto löschen",
+  "m330": "Wird gelöscht…",
+  "m331": "Dein Konto konnte nicht gelöscht werden. Versuche es erneut.",
+  "m332": "Beende zuerst deine laufende Onlinepartie oder gib sie auf.",
+  "m333": "Gelöschter Spieler",
+  "m334": "Die Kontolöschung muss bestätigt werden.",
+  "m335": "Raum geschlossen.",
+  "m336": "Deine Partieergebnisse werden verarbeitet. Versuche es gleich erneut."
 }

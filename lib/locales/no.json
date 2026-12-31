@@ -323,5 +323,17 @@
   "m321": "{color} vant da motstanderen ga opp.",
   "m322": "{color} vant. Du ga opp.",
   "m323": "Nivå {level}",
-  "m324": "Partiet har endret seg. Prøv igjen."
+  "m324": "Partiet har endret seg. Prøv igjen.",
+  "m325": "Slett konto",
+  "m326": "Vil du slette kontoen din?",
+  "m327": "Profilen din, Elo-ratingen og spilldataene på denne enheten slettes permanent. Motstanderne dine beholder ratingen fra avsluttede partier. Dette kan ikke angres.",
+  "m328": "Jeg bekrefter slettingen.",
+  "m329": "Ja, slett kontoen min",
+  "m330": "Sletter…",
+  "m331": "Kontoen din kunne ikke slettes. Prøv igjen.",
+  "m332": "Avslutt eller gi opp det pågående nettpartiet først.",
+  "m333": "Slettet spiller",
+  "m334": "Sletting av kontoen må bekreftes.",
+  "m335": "Rommet er stengt.",
+  "m336": "Spillresultatene dine behandles. Prøv igjen om litt."
 }

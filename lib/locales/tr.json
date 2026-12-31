@@ -323,5 +323,17 @@
   "m321": "{color} kazandı. Rakibi terk etti.",
   "m322": "{color} kazandı. Oyunu terk ettin.",
   "m323": "Seviye {level}",
-  "m324": "Oyun güncellendi. Tekrar dene."
+  "m324": "Oyun güncellendi. Tekrar dene.",
+  "m325": "Hesabı sil",
+  "m326": "Hesabını silmek istiyor musun?",
+  "m327": "Profilin, Elo puanın ve bu cihazdaki oyun verilerin kalıcı olarak silinir. Tamamlanan maçlarda rakiplerinin puanları korunur. Bu işlem geri alınamaz.",
+  "m328": "Silmeyi onaylıyorum.",
+  "m329": "Evet, hesabımı sil",
+  "m330": "Siliniyor…",
+  "m331": "Hesap silinemedi. Tekrar dene.",
+  "m332": "Önce devam eden çevrim içi maçını bitir veya terk et.",
+  "m333": "Silinmiş oyuncu",
+  "m334": "Hesap silme onayı gerekli.",
+  "m335": "Oda kapatıldı.",
+  "m336": "Maç sonuçların işleniyor. Birazdan tekrar dene."
 }

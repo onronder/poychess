@@ -323,5 +323,17 @@
   "m321": "{color} venceram por desistência.",
   "m322": "{color} venceram. Você desistiu.",
   "m323": "Nível {level}",
-  "m324": "A partida mudou. Tente novamente."
+  "m324": "A partida mudou. Tente novamente.",
+  "m325": "Excluir conta",
+  "m326": "Excluir sua conta?",
+  "m327": "Seu perfil, sua pontuação Elo e os dados de partidas neste dispositivo serão excluídos permanentemente. Seus adversários manterão as pontuações das partidas concluídas. Esta ação não pode ser desfeita.",
+  "m328": "Confirmo a exclusão.",
+  "m329": "Sim, excluir minha conta",
+  "m330": "Excluindo…",
+  "m331": "Não foi possível excluir sua conta. Tente novamente.",
+  "m332": "Primeiro termine ou desista da sua partida online em andamento.",
+  "m333": "Jogador excluído",
+  "m334": "É necessário confirmar a exclusão da conta.",
+  "m335": "Sala fechada.",
+  "m336": "Os resultados da sua partida estão sendo processados. Tente novamente em instantes."
 }

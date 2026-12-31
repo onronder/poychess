@@ -323,5 +323,17 @@
   "m321": "{color} ganaron por abandono.",
   "m322": "{color} ganaron. Te has rendido.",
   "m323": "Nivel {level}",
-  "m324": "La partida ha cambiado. Inténtalo de nuevo."
+  "m324": "La partida ha cambiado. Inténtalo de nuevo.",
+  "m325": "Eliminar cuenta",
+  "m326": "¿Eliminar tu cuenta?",
+  "m327": "Tu perfil, tu puntuación Elo y los datos de partidas de este dispositivo se eliminarán permanentemente. Tus rivales conservarán sus puntuaciones de las partidas terminadas. Esta acción no se puede deshacer.",
+  "m328": "Confirmo la eliminación.",
+  "m329": "Sí, eliminar mi cuenta",
+  "m330": "Eliminando…",
+  "m331": "No se pudo eliminar tu cuenta. Inténtalo de nuevo.",
+  "m332": "Primero termina tu partida en línea en curso o ríndete.",
+  "m333": "Jugador eliminado",
+  "m334": "Debes confirmar la eliminación de la cuenta.",
+  "m335": "Sala cerrada.",
+  "m336": "Se están procesando los resultados de tu partida. Vuelve a intentarlo en un momento."
 }
