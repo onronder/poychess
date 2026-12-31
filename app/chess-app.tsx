@@ -225,11 +225,13 @@ export default function ChessApp() {
     return <div className={`player-bar ${color===game.turn()&&!result?'player-turn':''}`}><div className={`avatar ${isMe?'you':'bot'}`}>{isMe?<span>{name.slice(0,1).toUpperCase()}</span>:isPuzzle?<Puzzle size={23}/>:room?<Users size={22}/>:<Bot size={25}/>}</div><div className="player-meta"><strong><bdi>{title}</bdi> {isMe&&!isPuzzle&&<span className="you-tag">{t("SEN")}</span>}</strong><span>{isPuzzle?t("Beyaz için en güçlü devam yolunu bul"):room?(room.status==='waiting'?t("Oda kodunu arkadaşınla paylaş"):`${(color==='w'?room.whiteRating:room.blackRating)??'—'} Elo · ${color==='w'?t("Beyaz taşlar"):t("Siyah taşlar")}`):isMe?`${profile?.rating??100} Elo`:`${t('Bot seviyesi')} · ${botLevel(local.level).label}`}</span></div>{!isPuzzle&&<div className={`clock ${game.turn()===color&&!result?'ticking':''} ${clocks(color)<30000?'low':''}`}><Clock3 size={18}/>{formatClock(clocks(color))}</div>}</div>;
   }
   function board(){
+    const checkmated=shownGame.isCheckmate();
     const files=isFlipped?'hgfedcba':'abcdefgh', ranks=isFlipped?[1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1];
     return <div dir="ltr" className={`board ${blue?'board-blue':''}`} role="group" aria-label={t("Satranç tahtası")}>{ranks.flatMap((rank,row)=>files.split('').map((file,col)=>{
       const square=(file+rank) as Square;const piece=shownGame.get(square);const target=legal.some(m=>m.to===square);const checked=piece?.type==='k'&&piece.color===shownGame.turn()&&shownGame.isCheck();
       return <button key={square} className={`square ${(row+col)%2?'dark':'light'} ${selected===square?'selected':''} ${lastMove&&(lastMove.from===square||lastMove.to===square)?'last':''} ${checked?'check':''}`} aria-label={piece?t('{square} {color} {piece}',{square,color:t(piece.color==='w'?'Beyaz':'Siyah'),piece:t(pieceNames[piece.type])}):t('{square} boş',{square})} aria-pressed={selected===square} onClick={()=>clickSquare(square)} draggable={!!piece&&piece.color===myColor&&review===null} onDragStart={e=>{e.dataTransfer.setData('text/plain',square);setSelected(square);}} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();tryMove(e.dataTransfer.getData('text/plain'),square);}}>
         {col===0&&<span className="rank-coordinate">{rank}</span>}{row===7&&<span className="file-coordinate">{file}</span>}{piece&&<Piece type={piece.type} color={piece.color}/>} {target&&showLegal&&<span className={piece?'legal-capture':'legal-dot'}/>}
+        {checked&&checkmated&&<span className="checkmate-badge" role="status" aria-label={t("Şah mat")} title={t("Şah mat")}>#</span>}
       </button>;
     }))}</div>;
   }
@@ -258,7 +260,6 @@ export default function ChessApp() {
               {player(topColor)}
               <div className="board-frame">
                 {board()}
-                {shownGame.isCheckmate()&&<span className="checkmate-badge" role="status" aria-label={t("Şah mat")} title={t("Şah mat")}>#</span>}
               </div>
               {player(bottomColor)}
               <div className="board-footer"><span className={game.isCheck()?'check-label':''}>{review!==null?t("Geçmiş hamleyi inceliyorsun"):isPuzzle?(puzzleDone?t("Taktik tamamlandı!"):t("Beyaz oynar. En iyi hamleyi bul.")):t(result||'')|| (room?.status==='waiting'?t("Arkadaşının katılması bekleniyor…"):thinking?t("PoyBot düşünüyor…"):game.isCheck()?t("Şah! Şahını korumalısın."):game.turn()===myColor?t("Sıra sende. Güzel bir hamle yap."):t("Rakibin düşünüyor…"))}</span><div><button className="icon-btn" title={t("Tahtayı çevir")} aria-label={t("Tahtayı ters çevir")} onClick={()=>setFlipped(!flipped)}><RotateCw size={16}/></button><button className="icon-btn" title={t("Tahta ayarları")} aria-label={t("Tahta ayarları")} onClick={()=>setModal('settings')}><Settings2 size={16}/></button></div></div>
