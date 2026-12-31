@@ -38,7 +38,7 @@ Ayarlar → Oyuncu profili → Hesabı sil yolunda onay kutusu ve ayrı silme d�
 
 Türkçe, İngilizce, İspanyolca, Fransızca, Almanca, İtalyanca, Portekizce, Rusça, Ukraynaca, Arapça, Farsça, İbranice, Hintçe, Bengalce, Urduca, Basitleştirilmiş Çince, Geleneksel Çince, Japonca, Korece, Endonezce, Malayca, Vietnamca, Tayca, Felemenkçe, Lehçe, Romence, Macarca, Çekçe, İsveççe, Danca, Norveççe ve Fince.
 
-Menüler, profil, liderlik tablosu, oyun sonuçları, taktik açıklamaları ve dersler çevrilir. Ülke adları seçilen dile göre gösterilir. Arapça, Farsça, İbranice ve Urduca sağdan sola düzen kullanır; satranç tahtası, koordinatlar ve hamle notasyonu yön değiştirmez. Dil tercihi profilde saklanır. Çeviriler lib/locales altında aynı 381 mesaj kimliğini kullanır; Türkçe/İngilizce dışındaki dil paketleri ilk seçimde yüklenir.
+Menüler, profil, liderlik tablosu, oyun sonuçları, taktik açıklamaları ve dersler çevrilir. Ülke adları seçilen dile göre gösterilir. Arapça, Farsça, İbranice ve Urduca sağdan sola düzen kullanır; satranç tahtası, koordinatlar ve hamle notasyonu yön değiştirmez. Dil tercihi profilde saklanır. Çeviriler lib/locales altında aynı 395 mesaj kimliğini kullanır; Türkçe/İngilizce dışındaki dil paketleri ilk seçimde yüklenir.
 
 ## Çalıştırma
 
@@ -80,3 +80,15 @@ Hesap başlangıcı: Ad, soyad ve ülke ilk ekranda girilip Devam et seçilir. D
 ## Yönetici paneli
 Sunucudaki POYCHESS_ADMIN_ID yalnızca site sahibinin seçtiği hesabın sabit kimliğine ayarlanır. Kullanıcı adı, profil isteği veya tarayıcı rol alanı yetki vermez. Değer ayarlanmamışsa yönetici API kapalıdır. Ayarlar içindeki yönetici paneli 25 kişilik sayfalar ve isim araması sunar; özel soyad veya giriş kodlarını listelemez. Her silme için yönetici oturumu, güncel 6 haneli kod ve açık onay gerekir. Kendi hesabını bu panelden silemez; kendi profilindeki hesap silme akışını kullanır. Silme atomik olarak oturumları ve oda erişimini iptal eder, adları anonimleştirir, devam eden maçları puansız kapatır. Tamamlanmış maçlardaki rakip puanları korunur. admin_actions yalnızca işlemin kimliğini, yönetici/hedef hesap kimliklerini ve zamanını tutar.
 Yerel yönetici testleri yalnızca .dev.vars içindeki POYCHESS_ADMIN_ID=00000000-0000-4000-8000-000000000099 test kimliğiyle çalışır. Bu kimliği üretime taşımayın. tests/admin-players.test.mjs ve tests/delete-account.test.mjs birlikte, --test-concurrency=1 ile çalıştırılır. 0005_plain_luminals.sql yalnızca admin_actions tablosunu ekler.
+
+
+### Yönetici görünümü, ban ve özel bilgiler
+- Ayrı uygulama veya alt hesap yoktur. Oyun içindeki Ayarlar → Yönetici paneli kullanılır.
+- Sunucu yalnızca POYCHESS_ADMIN_ID ile eşleşen kayıt kimliğine admin=1, tüm diğer mevcut/yeni hesaplara admin=0 döndürür. İstemciden gönderilen admin, id veya Elo alanları yetki vermez. İsim değişiklikleri yetkiyi değiştirmez.
+- Özel profil okuma/yazma işlemleri doğrulanmış oturum sahibine bağlıdır. Bu uygulama düzeyinde erişim denetimidir; veritabanı RLS özelliği etkinleştirildiği iddia edilmez.
+- /api/admin/dashboard ad, soyad, ülke, Elo ve yaklaşık oyun süresini yalnızca yöneticiye döndürür. Genel sıralamada soyad/süre bulunmaz. Giriş kodları hiçbir yönetim yanıtında bulunmaz.
+- PATCH /api/admin/players ban/unban işlemleri mevcut yönetici kodu, açık onay, aynı kaynak ve deneme sınırı gerektirir. Yönetici kendini banlayamaz.
+- Ban tüm profil oturumlarını kapatır, ana tokenı değiştirir ve bekleyen/aktif maçları puansız kapatır. Profil ve tamamlanmış maç puanları korunur. Ban kalkınca oyuncu mevcut koduyla tekrar giriş yapar; eski oturumlar geçersiz kalır.
+- Oynama süresi 15 saniyelik etkinlik bildirimleriyle, görünür oyun ekranındaki aktif bot/çevrim içi maçlarda yaklaşık ölçülür. Sunucu kendi saatini kullanır; istemciden süre kabul etmez. 45 saniyeden uzun boşluklar ve önceki oyunlar sayılmaz. Aynı hesabın cihazları aynı zaman damgasını paylaşır. Bu yaklaşık kullanım ölçümüdür, puan veya ödül belirlemez.
+- Migration 0006 yalnızca ban ve süre sütunlarını ekler; eski verileri değiştirmez.
+- Yerel doğrulama: admin-players, account-auth, delete-account, ratings ve locales testleri. Gerçek oyuncular test için banlanmaz veya silinmez.

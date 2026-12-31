@@ -43,6 +43,13 @@
       "when": 1798708690984,
       "tag": "0005_plain_luminals",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798712048605,
+      "tag": "0006_neat_marvel_boy",
+      "breakpoints": true
     }
   ]
 }

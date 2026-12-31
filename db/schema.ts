@@ -4,6 +4,9 @@ export const players = sqliteTable('players', {
   displayName: text('display_name').notNull(), country: text('country').notNull(), language: text('language').notNull(),
   codeDigest: text('code_digest').unique(), surname: text('surname').notNull().default(''),
   loginKey: text('login_key'), passwordHash: text('password_hash'),
+  bannedAt: integer('banned_at'), banReason: text('ban_reason'),
+  playMs: integer('play_ms').notNull().default(0), activityAt: integer('activity_at'),
+  activityPlaying: integer('activity_playing').notNull().default(0), trackingSince: integer('tracking_since'),
   // Preserve migration 0002's historical default; profile creation explicitly uses INITIAL_RATING (100).
   rating: integer('rating').notNull().default(1200), games: integer('games').notNull().default(0),
   wins: integer('wins').notNull().default(0), draws: integer('draws').notNull().default(0), losses: integer('losses').notNull().default(0),

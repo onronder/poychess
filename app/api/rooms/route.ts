@@ -64,7 +64,7 @@ export async function POST(request:Request) {
       const token=crypto.randomUUID(); const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       for(let attempt=0;attempt<5;attempt++) {
         const code=Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>alphabet[n%alphabet.length]).join('');
-        const inserted=await env.DB.prepare('INSERT OR IGNORE INTO rooms (code,white_token,white_name,white_ms,black_ms,increment,updated_at,expires_at,white_player_id,rated) VALUES (?,?,?,?,?,?,?,?,?,?)').bind(code,await hash(token),profile.display_name,control.minutes*60000,control.minutes*60000,control.increment*1000,now,now+86400000,profile.id,1).run();
+        const inserted=await env.DB.prepare('INSERT OR IGNORE INTO rooms (code,white_token,white_name,white_ms,black_ms,increment,updated_at,expires_at,white_player_id,rated) SELECT ?,?,?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM players WHERE id=? AND banned_at IS NULL)').bind(code,await hash(token),profile.display_name,control.minutes*60000,control.minutes*60000,control.increment*1000,now,now+86400000,profile.id,1,profile.id).run();
         if(inserted.meta.changes) return json({...await view((await load(code))!,'w'),token},201);
       }
       return json({error:'Oda oluşturulamadı. Tekrar dene.'},503);
@@ -82,7 +82,7 @@ export async function POST(request:Request) {
       if(!profile)return json({error:'Önce oyuncu profilini tamamla.'},401);
       if(profile.id===room.white_player_id)return json({error:'Kendi odana rakip olarak katılamazsın.'},409);
       const token=crypto.randomUUID();
-      const updated=await env.DB.prepare('UPDATE rooms SET black_token=?,black_name=?,black_player_id=?,status=?,updated_at=?,version=version+1 WHERE code=? AND version=? AND status=?').bind(await hash(token),profile.display_name,profile.id,'active',now,code,room.version,'waiting').run();
+      const updated=await env.DB.prepare('UPDATE rooms SET black_token=?,black_name=?,black_player_id=?,status=?,updated_at=?,version=version+1 WHERE code=? AND version=? AND status=? AND EXISTS(SELECT 1 FROM players WHERE id=? AND banned_at IS NULL)').bind(await hash(token),profile.display_name,profile.id,'active',now,code,room.version,'waiting',profile.id).run();
       if(!updated.meta.changes) return json({error:'Bu odaya başka bir oyuncu katıldı.'},409);
       return json({...await view((await load(code))!,'b'),token});
     }

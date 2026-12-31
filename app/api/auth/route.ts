@@ -30,6 +30,7 @@ export async function POST(request:Request){
       const bucket=player?'account:'+player.id:'unknown:'+await tokenHash(key+':'+identity.country);
       if(!await consumeLimit(env.DB,bucket,6))return json({error:'Çok fazla deneme yaptın. 15 dakika sonra tekrar dene.'},429);
       if(!await verifyCode(player,body.code,env.POYCHESS_CODE_KEY))return json({error:'Bilgilerin veya giriş kodun yanlış.'},401);
+      if(player!.banned_at)return json({error:'Hesap banlandı.',banned:true},403);
       await settlePendingRatings(env.DB,player!.id);
       const token=await createSession(env.DB,player!.id);
       await env.DB.batch([
