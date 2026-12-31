@@ -393,5 +393,14 @@
   "m391": "Je confirme cette action.",
   "m392": "Les sessions et parties en cours seront fermées. Le compte et l’Elo sont conservés. Tu peux lever le bannissement plus tard.",
   "m393": "Le joueur peut se reconnecter avec son code actuel.",
-  "m394": "Le temps est estimé lorsque l’écran de jeu est visible pendant les parties contre le bot et en ligne après cette mise à jour. Le temps antérieur est exclu."
+  "m394": "Le temps est estimé lorsque l’écran de jeu est visible pendant les parties contre le bot et en ligne après cette mise à jour. Le temps antérieur est exclu.",
+  "m395": "Choisis ton entraîneur",
+  "m396": "Entraîneurs virtuels créés par des fans, sans lien officiel avec les personnes réelles.",
+  "m397": "Calme et stratégique",
+  "m398": "Rapide et tactique",
+  "m399": "Pas à pas avec des explications",
+  "m400": "Comment tes pièces peuvent-elles coopérer ? Examine d’abord les cases de fuite adverses.",
+  "m401": "Vérifie dans l’ordre les échecs, les captures et les menaces.",
+  "m402": "Trouve d’abord la menace, puis choisis un coup et vérifie son résultat.",
+  "m403": "Entraîneur virtuel"
 }

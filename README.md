@@ -133,3 +133,5 @@ The portable build runs Vinext directly without a host `timeout` command. The ma
 - [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
 
 Tactics use 48 validated positions across four themes, including mirrored layouts. Entry points and Next tactic draw from a persistent browser-local seen queue; all positions are visited before the general queue repeats. Theme buttons select a fresh position within that theme. Completion history remains separate from seen history and retains original exercise IDs.
+
+The welcome screen offers 11 fan-made virtual coach personas with original scripted teaching prompts. Their names do not imply endorsement or live participation. Selection changes the opening guidance and tactics prompt, persists on the current browser, and can be changed from the game panel or settings. No voice cloning, external AI service, or real-player account is involved. All new interface text is translated into the 32 supported languages.

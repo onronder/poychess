@@ -393,5 +393,14 @@
   "m391": "I confirm this action.",
   "m392": "Sessions and ongoing games will close. The account and Elo are preserved. You can lift the ban later.",
   "m393": "The player can sign in again with their existing code.",
-  "m394": "Time is estimated while the game screen is visible during bot and online games after this update. Earlier playtime is not included."
+  "m394": "Time is estimated while the game screen is visible during bot and online games after this update. Earlier playtime is not included.",
+  "m395": "Choose your coach",
+  "m396": "Fan-made virtual coaches; not officially affiliated with the real people.",
+  "m397": "Calm and strategic",
+  "m398": "Fast and tactical",
+  "m399": "Step by step with explanations",
+  "m400": "How can your pieces work together? First examine your opponent’s escape squares.",
+  "m401": "Check forcing moves in order: checks, captures, and threats.",
+  "m402": "First find the threat, then choose a move and check its result.",
+  "m403": "Virtual coach"
 }

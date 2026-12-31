@@ -393,5 +393,14 @@
   "m391": "Ich bestätige diese Aktion.",
   "m392": "Sitzungen und laufende Partien werden geschlossen. Konto und Elo bleiben erhalten. Die Sperre kann später aufgehoben werden.",
   "m393": "Der Spieler kann sich mit seinem bisherigen Code wieder anmelden.",
-  "m394": "Die Zeit wird bei sichtbarem Spielfenster in Bot- und Onlinepartien nach diesem Update geschätzt. Frühere Spielzeit ist nicht enthalten."
+  "m394": "Die Zeit wird bei sichtbarem Spielfenster in Bot- und Onlinepartien nach diesem Update geschätzt. Frühere Spielzeit ist nicht enthalten.",
+  "m395": "Wähle deinen Trainer",
+  "m396": "Von Fans erstellte virtuelle Trainer; keine offizielle Verbindung zu den realen Personen.",
+  "m397": "Ruhig und strategisch",
+  "m398": "Schnell und taktisch",
+  "m399": "Schritt für Schritt erklärt",
+  "m400": "Wie können deine Figuren zusammenarbeiten? Prüfe zuerst die Fluchtfelder des Gegners.",
+  "m401": "Prüfe der Reihe nach Schachgebote, Schlagzüge und Drohungen.",
+  "m402": "Finde zuerst die Drohung, wähle dann einen Zug und prüfe das Ergebnis.",
+  "m403": "Virtueller Trainer"
 }
