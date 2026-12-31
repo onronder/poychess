@@ -12,11 +12,15 @@ Türkçe ve mobil uyumlu satranç platformu. React + Vinext / Cloudflare Workers
 - Dört açıklamalı taktik, temel satranç dersleri, hamle inceleme ve PGN indirme.
 - Yerel bilgisayar oyunu, taktik ilerlemesi ve oyun geçmişi bu tarayıcıda saklanır. Çevrim içi oyun odaları D1'de 24 saat geçerlidir. Oyuncu erişim anahtarı sekme oturumunda tutulur; sayfa yenilenince oyun devam eder.
 
-## İpucu paneli
+## Profil, dil ve liderlik tablosu
 
-Sol alttaki Özel erişim düğmesinden `7654321` kodunu girin. Her oyuncu, her maçta en çok 10 ipucu kullanabilir; iki kullanım arasında 20 saniye beklenir. Çevrim içi maçlarda sayaç ve bekleme sunucuda saklanır ve doğrulanır. Bilgisayar maçında tarayıcıda saklanır. İpucu sırasında önerilen başlangıç ve hedef kareler altın rengiyle işaretlenir. Üçüncü seviyedeki yerel motorun değerlendirmesidir; matematiksel olarak kusursuz hamle garantisi yoktur.
-
-Aynı panelde **Vezirle taş atlama** sınırı 0–6 arasında ayarlanır. 0 standart satrançtır. Kendi veziri seçilen sayıya kadar dost veya rakip taşı geçebilir; atlanan taşlar yerinde kalır, yalnızca hedefteki rakip taş alınır. Dost taşın üstüne inilemez; şah güvenliği korunur. Her renk kendi sınırını belirler ve iki sınır da her iki oyuncuya gösterilir. Ayar yalnızca kendi sıranda (veya odada beklerken) değişir; hamle yapmadan rakibe şah çektiren ayar reddedilir. Taktikler standart kuralları kullanır. Bot ve ipucu motoru özel kurala uyar. Her hamle kendi kural ayarını saklar; geri alma o hamleden önceki ayarı da geri getirir. Bu maçların PGN dosyaları `PoyChess Queen Jump` varyantı olarak etiketlenir; standart PGN okuyucuları atlama hamlelerini desteklemeyebilir.
+- İlk oyundan önce Türkçe veya İngilizce, ülke ve ad/takma ad seçilir. Profil ayarlardan düzenlenebilir. Soyadı alanı isteğe bağlıdır, yalnızca tarayıcıda kalır ve sunucuya gönderilmez. Herkese açık liste yalnızca ad/takma ad, ülke, puan ve oyun istatistiklerini içerir.
+- Her yeni profil API üzerinden **100 Elo** ile oluşturulur. Galibiyet **+5**, mağlubiyet **−3**, beraberlik **0** puandır. Bu sabit PoyChess puan sistemidir; klasik rakip gücüne dayalı Elo veya resmî federasyon derecesi değildir. Puanlar sıfırın altında da olabilir; her kayıp tam 3 puandır.
+- Yalnızca iki farklı profille oynanan yeni standart çevrim içi maçlar puanlıdır. Bot, taktik ve güncellemeden önce açılmış özel kurallı maçlar puansızdır. Gizli panel, erişim kodu, maç içi motor ipuçları ve vezir atlama ayarları kaldırıldı. Eski istekler sunucuda 410 ile reddedilir. Taktik öğretimindeki açıklamalı ipuçları korunur.
+- D1 oyuncu ve sonuç kayıtlarını kalıcı tutar. İstemci puan gönderemez. Her oda için tek sonuç kaydı ve atomik D1 batch ile iki oyuncu güncellenir; sürüm kontrolü eşzamanlı maçlardaki kayıp güncellemelerini engeller. Mat, terk, beraberlik ve zaman aşımı puanlanır. İki oyuncu da ayrılmışsa sunucu biten saatleri sonraki profil veya sıralama isteğinde işler.
+- Liderlik tablosu en az bir puanlı maç bitiren ilk 50 oyuncuyu gösterir. Dünya/oyuncunun ülkesi filtresi ve kendi sırası bulunur. Eşit puan: galibiyet, daha az maç, son olarak oyuncu kimliği sırası.
+- Giriş parolası yoktur: rastgele oyuncu anahtarı tarayıcıda saklanır, sunucu yalnızca özetini tutar. Yenileme aynı profili korur; tarayıcı verileri silinirse veya başka cihaz kullanılırsa yeni profil gerekir. Kimlik doğrulamalı hesap kurtarma ve cihazlar arası profil taşıma henüz yoktur. Oda koduyla iki cihazdan maç oynamak çalışır.
+- Bu topluluk sıralamasıdır; bir kişinin farklı tarayıcılarda yeni profiller açmasını veya harici motor kullanmasını tespit eden bir sistem içermez.
 
 ## Çalıştırma
 
@@ -27,6 +31,7 @@ npm ci
 npm run build
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_powerful_triton.sql
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_funny_norrin_radd.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0002_closed_steve_rogers.sql
 npm run dev -- --hostname 127.0.0.1
 ```
 
@@ -38,7 +43,7 @@ Yerel adres: http://127.0.0.1:5173. Mobil cihazdan uzaktaki yayımlanmış URL k
 npx tsc --noEmit
 node --test tests/rules.test.mjs
 node --test tests/engine.test.mjs
-node --test tests/rooms.test.mjs
+node --test tests/rooms.test.mjs tests/ratings.test.mjs
 ```
 
 Oda testleri çalışan 127.0.0.1:5173 sunucusunu ve yerel D1 veritabanını kullanır. Kota ve saat sınır durumlarını hızlı test etmek için yalnızca oluşturduğu test odalarının yerel kayıtlarını düzenler. Üretim sunucusunda çalışmaz.
