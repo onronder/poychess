@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PoyChess — Bir hamle önde",
-  description: "Satrancın buluşma noktası. Arkadaşınla oyna, bilgisayara meydan oku ve taktiklerle geliş.",
+  title: "PoyChess — One move ahead",
+  description: "Your place for chess. Play with friends, challenge the computer, and improve with tactics.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
@@ -16,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr">
+    <html lang="en">
       <body className="antialiased">{children}</body>
     </html>
   );

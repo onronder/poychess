@@ -31,7 +31,7 @@ export default function ChessApp() {
   const [room,setRoom]=useState<Room|null>(null); const roomRef=useRef<Room|null>(null); roomRef.current=room;
   const tokenRef=useRef(''); const serverOffset=useRef(0);
   const [profile,setProfile]=useState<Profile|null>(null); const [profileLoading,setProfileLoading]=useState(true);
-  const [language,setLanguage]=useState<Language>('tr');
+  const [language,setLanguage]=useState<Language>('en');
   const t=(text:string,values:Record<string,string|number>={})=>translate(text,language,values);
   const [languageLoading,setLanguageLoading]=useState(false);
   const languageRequest=useRef(0);
@@ -96,7 +96,7 @@ export default function ChessApp() {
       if(response.status===401){localStorage.removeItem('poychess-profile-token');return;}
       if(!response.ok)throw new Error();
       const data=await response.json() as {profile:Profile};
-      const chosen=isLanguage(data.profile.language)?data.profile.language:'tr';
+      const chosen=isLanguage(data.profile.language)?data.profile.language:'en';
       await loadLocale(chosen);setProfile(data.profile);setName(data.profile.displayName);setLanguage(chosen);
     }catch{setError("Profil yüklenemedi. Tekrar dene.");}
   }

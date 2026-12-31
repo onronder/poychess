@@ -34,6 +34,8 @@ Ayarlar → Oyuncu profili → Hesabı sil yolunda onay kutusu ve ayrı silme d�
 
 ## Desteklenen 32 dil
 
+İlk açılışta varsayılan dil İngilizcedir. Dil menüsünden Türkçe veya diğer diller seçilebilir; kaydedilmiş cihaz ve profil tercihleri sonraki açılışlarda korunur.
+
 Türkçe, İngilizce, İspanyolca, Fransızca, Almanca, İtalyanca, Portekizce, Rusça, Ukraynaca, Arapça, Farsça, İbranice, Hintçe, Bengalce, Urduca, Basitleştirilmiş Çince, Geleneksel Çince, Japonca, Korece, Endonezce, Malayca, Vietnamca, Tayca, Felemenkçe, Lehçe, Romence, Macarca, Çekçe, İsveççe, Danca, Norveççe ve Fince.
 
 Menüler, profil, liderlik tablosu, oyun sonuçları, taktik açıklamaları ve dersler çevrilir. Ülke adları seçilen dile göre gösterilir. Arapça, Farsça, İbranice ve Urduca sağdan sola düzen kullanır; satranç tahtası, koordinatlar ve hamle notasyonu yön değiştirmez. Dil tercihi profilde saklanır. Çeviriler lib/locales altında aynı 371 mesaj kimliğini kullanır; Türkçe/İngilizce dışındaki dil paketleri ilk seçimde yüklenir.

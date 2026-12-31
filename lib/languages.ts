@@ -1,5 +1,5 @@
 export const languages = [
-  {code:'tr',name:'Türkçe'}, {code:'en',name:'English'},
+  {code:'en',name:'English'}, {code:'tr',name:'Türkçe'},
   {code:'es',name:'Español'}, {code:'fr',name:'Français'},
   {code:'de',name:'Deutsch'}, {code:'it',name:'Italiano'},
   {code:'pt',name:'Português'}, {code:'ru',name:'Русский'},
