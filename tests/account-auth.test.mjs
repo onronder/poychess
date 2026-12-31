@@ -14,6 +14,30 @@ async function create(displayName='Cross device QA',surname=crypto.randomUUID())
 const login=(p,code=p.loginCode)=>api('/api/auth','POST',{action:'login',displayName:p.profile.displayName,surname:p.profile.surname,code});
 function db(){const dir=resolve('.wrangler/state/v3/d1/miniflare-D1DatabaseObject');return new DatabaseSync(resolve(dir,readdirSync(dir).find(f=>f.endsWith('.sqlite'))));}
 
+test('identity check finds exact normalized names without exposing account data or granting access',async()=>{
+  const p=await create('Lookup Player');
+  const check=(displayName,surname)=>api('/api/auth','POST',{action:'check-account',displayName,surname});
+  for(const name of ['Lookup Player','  lookup   player  ']){
+    const result=await check(name,p.profile.surname);
+    assert.equal(result.status,200);assert.deepEqual(result.data,{exists:true});
+  }
+  const absent=await check(p.profile.displayName,crypto.randomUUID());
+  assert.equal(absent.status,200);assert.deepEqual(absent.data,{exists:false});
+  assert.equal((await api('/api/profile')).status,401);
+  for(const name of ['',42,'<bad>','x'.repeat(25)])assert.equal((await check(name,'')).status,400);
+  assert.equal((await check('Lookup Player','x'.repeat(41))).status,400);
+  assert.equal((await login(p)).status,200);
+});
+
+test('identity lookup is rate limited independently from password login',async()=>{
+  const address='lookup-test-'+crypto.randomUUID();
+  for(let i=0;i<31;i++){
+    const response=await fetch(origin+'/api/auth',{method:'POST',headers:{'Content-Type':'application/json','CF-Connecting-IP':address},body:JSON.stringify({action:'check-account',displayName:'No account',surname:address.slice(0,40)})});
+    assert.equal(response.status,i<30?200:429);
+    if(i===30)assert.equal(response.headers.get('Retry-After'),'900');
+  }
+});
+
 test('six-digit codes are unique and both devices access the same profile and rating',async()=>{
   const p=await create(),other=await create();assert.match(p.loginCode,/^\d{6}$/);assert.notEqual(p.loginCode,other.loginCode);assert.equal(p.profile.hasLoginCode,true);
   const second=await login(p);assert.equal(second.status,200);assert.equal(second.data.profile.id,p.profile.id);assert.notEqual(second.data.token,p.token);

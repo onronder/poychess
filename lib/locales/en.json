@@ -367,5 +367,7 @@
   "m365": "You can create a sign-in code in profile settings on a device where you are already signed in.",
   "m366": "If you lost your code, create a new one on a device where your account is still signed in.",
   "m367": "Your player profile and Elo rating stay with you across devices. Game history and tactics progress are stored on this device.",
-  "m368": "Bot level"
+  "m368": "Bot level",
+  "m369": "Continue",
+  "m370": "Checking…"
 }

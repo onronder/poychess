@@ -367,5 +367,7 @@
   "m365": "Puedes crear un código de acceso en los ajustes del perfil desde un dispositivo en el que ya hayas iniciado sesión.",
   "m366": "Si has perdido tu código, crea uno nuevo desde un dispositivo en el que tu cuenta siga conectada.",
   "m367": "Tu perfil de jugador y tu puntuación Elo te acompañan en todos tus dispositivos. El historial de partidas y el progreso en tácticas se guardan en este dispositivo.",
-  "m368": "Nivel del bot"
+  "m368": "Nivel del bot",
+  "m369": "Continuar",
+  "m370": "Comprobando…"
 }

@@ -367,5 +367,7 @@
   "m365": "Vous pouvez créer un code de connexion dans les paramètres du profil sur un appareil où vous êtes déjà connecté.",
   "m366": "Si vous avez perdu votre code, créez-en un nouveau sur un appareil où votre compte est toujours connecté.",
   "m367": "Votre profil de joueur et votre classement Elo vous suivent sur tous vos appareils. L’historique des parties et la progression tactique sont enregistrés sur cet appareil.",
-  "m368": "Niveau du bot"
+  "m368": "Niveau du bot",
+  "m369": "Continuer",
+  "m370": "Vérification…"
 }

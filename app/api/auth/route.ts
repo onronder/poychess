@@ -1,4 +1,5 @@
 import { env } from 'cloudflare:workers';
+import { validateProfile } from '@/lib/profile';
 import { cleanSurname, consumeLimit, createCode, createSession, loginKey, networkLimit, validCode, verifyCode } from '@/lib/account-auth';
 import { authenticatedPlayer, publicPlayer, settlePendingRatings, tokenHash, type PlayerRow } from '@/lib/players-server';
 const json=(data:unknown,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store',...(status===429?{'Retry-After':'900'}:{})}});
@@ -9,6 +10,15 @@ export async function POST(request:Request){
     const raw=await request.text();if(raw.length>1024)return json({error:'İstek çok büyük.'},413);
     let body;try{body=JSON.parse(raw);}catch{return json({error:'Geçersiz istek.'},400);}
     if(!body||typeof body!=='object')return json({error:'Geçersiz istek.'},400);
+    if(body.action==='check-account'){
+      const name=validateProfile({displayName:body.displayName,country:'TR',language:'tr'});
+      const surname=cleanSurname(body.surname??'');
+      if(!name||surname===null)return json({error:'Ad, soyad veya giriş kodu yanlış.'},400);
+      if(!await networkLimit(env.DB,request,'account-check',30))return json({error:'Çok fazla deneme yaptın. 15 dakika sonra tekrar dene.'},429);
+      const found=await env.DB.prepare('SELECT id FROM players WHERE login_key=?').bind(loginKey(name.displayName,surname)).first();
+      // Only reveal whether this exact identity exists; never return profile data or a session.
+      return json({exists:!!found});
+    }
     if(body.action==='login'){
       if(!validCode(body.code))return json({error:'Giriş kodu tam 6 rakam olmalı.'},400);
       const surname=cleanSurname(body.surname??'');

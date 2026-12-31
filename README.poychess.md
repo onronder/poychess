@@ -36,7 +36,7 @@ Ayarlar → Oyuncu profili → Hesabı sil yolunda onay kutusu ve ayrı silme d�
 
 Türkçe, İngilizce, İspanyolca, Fransızca, Almanca, İtalyanca, Portekizce, Rusça, Ukraynaca, Arapça, Farsça, İbranice, Hintçe, Bengalce, Urduca, Basitleştirilmiş Çince, Geleneksel Çince, Japonca, Korece, Endonezce, Malayca, Vietnamca, Tayca, Felemenkçe, Lehçe, Romence, Macarca, Çekçe, İsveççe, Danca, Norveççe ve Fince.
 
-Menüler, profil, liderlik tablosu, oyun sonuçları, taktik açıklamaları ve dersler çevrilir. Ülke adları seçilen dile göre gösterilir. Arapça, Farsça, İbranice ve Urduca sağdan sola düzen kullanır; satranç tahtası, koordinatlar ve hamle notasyonu yön değiştirmez. Dil tercihi profilde saklanır. Çeviriler lib/locales altında aynı 369 mesaj kimliğini kullanır; Türkçe/İngilizce dışındaki dil paketleri ilk seçimde yüklenir.
+Menüler, profil, liderlik tablosu, oyun sonuçları, taktik açıklamaları ve dersler çevrilir. Ülke adları seçilen dile göre gösterilir. Arapça, Farsça, İbranice ve Urduca sağdan sola düzen kullanır; satranç tahtası, koordinatlar ve hamle notasyonu yön değiştirmez. Dil tercihi profilde saklanır. Çeviriler lib/locales altında aynı 371 mesaj kimliğini kullanır; Türkçe/İngilizce dışındaki dil paketleri ilk seçimde yüklenir.
 
 ## Çalıştırma
 
@@ -69,3 +69,5 @@ Oda testleri çalışan 127.0.0.1:5173 sunucusunu ve yerel D1 veritabanını kul
 `public/chess.js`, chess.js 1.4.0 üzerine vezir atlama desteği eklenmiş yerel türevdir. Lisansı `public/chess-LICENSE` dosyasındadır. Üzerine node_modules kopyalamayın; sürüm yükseltirken `setQueenJumpLimits`, saldırı ışını ve hamle üretimi değişikliklerini koruyup testleri çalıştırın. İstemci, sunucu ve motor aynı türevi kullanır. Taş SVG'leri uygulamaya özeldir.
 
 Motor performans için bu yerel türevin `_moves`, `_makeMove`, `_undoMove` ve konum sayacı işlevlerini kullanır. Motor testleri normal ve süreyle kesilen aramalardan sonra tahta, rok, geçerken alma, terfi ve tekrar sayaçlarının korunduğunu doğrular. Bu arayüzler değişirse motor adaptörünü de güncelleyin.
+
+Hesap başlangıcı: Ad ve soyad girilip Devam et seçilir. Sunucu yalnızca bu tam ad eşleşmesinin varlığını döndürür (ağ başına 15 dakikada 30 sorgu). Hesap varsa kod alanı açılır; yoksa ülke seçilerek yeni hesap oluşturulur. Ad değişirse kontrol sıfırlanır; eşzamanlı kayıt çakışması kodla girişe yönlendirir.

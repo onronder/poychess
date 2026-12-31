@@ -10,7 +10,7 @@ export default function PlayerProfile({profile,language,onLanguage,onSaved,onCan
   const t=(text:string)=>translate(text,language);
   const [name,setName]=useState(profile?.displayName||'');
   const [surname,setSurname]=useState(()=>profile?.surname||(typeof window==='undefined'?'':localStorage.getItem('poychess-family-name')||''));
-  const [signIn,setSignIn]=useState(false),[currentCode,setCurrentCode]=useState('');
+  const [signIn,setSignIn]=useState(true),[accountFound,setAccountFound]=useState(false),[currentCode,setCurrentCode]=useState('');
   const identityChanged=!!profile?.hasLoginCode&&(name!==profile.displayName||surname!==profile.surname);
   const [country,setCountry]=useState(profile?.country||'');
   const [busy,setBusy]=useState(false),[error,setError]=useState('');
@@ -25,6 +25,7 @@ export default function PlayerProfile({profile,language,onLanguage,onSaved,onCan
       const token=localStorage.getItem('poychess-profile-token')||'';
       const response=await fetch('/api/profile',{method:'POST',headers:{'Content-Type':'application/json',...(token?{'X-Profile-Token':token}:{})},body:JSON.stringify({displayName:name,surname,country,language,currentCode})});
       const data=await response.json() as {profile:Profile;token?:string;loginCode?:string;error?:string};
+      if(!profile&&response.status===409){setAccountFound(true);setSignIn(true);return;}
       if(!response.ok)throw new Error(data.error||'Profil kaydedilemedi. Tekrar dene.');
       if(data.token)localStorage.setItem('poychess-profile-token',data.token);
       localStorage.setItem('poychess-family-name',surname.trim());
@@ -45,7 +46,7 @@ export default function PlayerProfile({profile,language,onLanguage,onSaved,onCan
   }
   return <section dir={languageDirection(language)} className={onCancel?'profile-editor':'welcome-screen'}>
     {!onCancel&&<div className="welcome-story"><a href="/" className="welcome-brand">♞ poy<span>chess</span></a><span className="eyebrow">{t("YENİ HAMLELERİN BURADA BAŞLIYOR")}</span><h1><>{t('Senin tahtan.')}<br/>{t('Senin hikâyen.')}</></h1><p>{t("Arkadaşlarınla oyna, PoyBot’a meydan oku ve liderlik tablosunda kendi yerini bul.")}</p><div className="welcome-chess" aria-hidden="true"><span>♜</span><span>♞</span><span>♝</span><span>♛</span><span>♚</span><span>♝</span><span>♞</span><span>♜</span></div><div className="welcome-stats"><div><strong>100</strong><span>{t("Başlangıç Elo’su")}</span></div><div><strong>2</strong><span>{t("Cihaz, aynı oyun")}</span></div><div><strong>∞</strong><span>{t("Yeni olasılık")}</span></div></div></div>}
-    {signIn&&!profile?<AccountSignIn language={language} onLanguage={onLanguage} onSaved={onSaved} onBack={()=>setSignIn(false)}/>:<form className="profile-form" onSubmit={save}>
+    {signIn&&!profile?<AccountSignIn language={language} onLanguage={onLanguage} onSaved={onSaved} initialName={name} initialSurname={surname} accountFound={accountFound} languageLoading={languageLoading} onCreate={(nextName,nextSurname)=>{setName(nextName);setSurname(nextSurname);setError('');setAccountFound(false);setSignIn(false);}}/>:<form className="profile-form" onSubmit={save}>
       <div className="profile-form-heading"><Globe2 size={25}/><div><h2>{onCancel?(t("Oyuncu profilin")):(t("İlk hamlenden önce"))}</h2><p>{t("Tahtada nasıl görüneceğini seç.")}</p></div></div>
       <label htmlFor="profile-language">{t("Dil")}</label><div className="profile-select"><select aria-busy={languageLoading} id="profile-language" value={language} onChange={e=>onLanguage(e.target.value as Language)}>{languages.map(item=><option key={item.code} value={item.code} lang={item.code}>{item.name}</option>)}</select><ChevronDown size={18}/></div>
       <label htmlFor="profile-country">{t("Ülke")}</label><div className="profile-select"><select id="profile-country" required value={country} onChange={e=>setCountry(e.target.value)}><option value="" disabled>{t("Ülkeni seç")}</option>{choices.map(c=><option key={c.code} value={c.code}>{countryFlag(c.code)} {c.name}</option>)}</select><ChevronDown size={18}/></div>
@@ -57,7 +58,7 @@ export default function PlayerProfile({profile,language,onLanguage,onSaved,onCan
       <button className="primary-button" disabled={busy||languageLoading||deleting} type="submit"><Swords size={19}/>{busy?(t("Kaydediliyor…")):onCancel?(t("Profili kaydet")):(t("PoyChess’e katıl"))}</button>
       {onCancel&&<button type="button" className="text-button" disabled={deleting} onClick={onCancel}>{t("Vazgeç")}</button>}
       <p className="profile-device-note">{t("Oyuncu bilgilerin ve Elo puanın cihazlar arasında korunur. Oyun geçmişi ve taktik ilerlemesi bu cihazda saklanır.")}</p>
-      {!profile&&<button type="button" className="text-button" disabled={busy} onClick={()=>setSignIn(true)}>{t('Zaten hesabım var')}</button>}
+      {!profile&&<button type="button" className="text-button" disabled={busy} onClick={()=>{setAccountFound(false);setSignIn(true);}}>{t('Vazgeç')}</button>}
       {profile&&onDeleted&&<AccountAccess profile={profile} language={language} disabled={busy||deleting||languageLoading} onCode={code=>onSaved({...profile,hasLoginCode:true},code)} onLogout={onDeleted}/>}
       {profile&&onDeleted&&<div className="delete-account-section">
         {!confirmDelete?<button type="button" className="delete-account-link" disabled={busy||languageLoading} onClick={()=>{setDeleteError('');setDeleteChecked(false);setConfirmDelete(true);}}><Trash2 size={18}/>{t('Hesabı sil')}</button>:<div className="delete-account-confirm" role="group" aria-labelledby="delete-account-title" aria-describedby="delete-account-description" aria-busy={deleting}>
