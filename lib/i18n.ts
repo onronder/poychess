@@ -1,85 +1,68 @@
-import type { Language } from './profile';
-export const english:Record<string,string> = {
-  'Oyna':'Play','Taktikler':'Tactics','Öğren':'Learn','Oyun geçmişi':'Game history','Liderlik tablosu':'Leaderboard','Ayarlar':'Settings','Nasıl oynanır?':'How to play?',
-  'Satrançsever':'Chess fan','Arkadaş':'Friend','SEN':'YOU','Başlangıç':'Beginner','Dengeli':'Balanced','Güçlü':'Strong','Yıldırım':'Blitz','Hızlı':'Rapid',
-  'BİR HAMLE ÖNDE':'ONE MOVE AHEAD','SATRANÇ DÜNYAN':'YOUR CHESS WORLD','GELİŞ':'GROW','Küçük hamleler.':'Small moves.','Büyük gelişim.':'Big progress.',
-  'Her gün bir taktik çöz,':'Solve a tactic every day,','oyununu bir adım ileri taşı.':'take your game a step further.','Bugünün taktiği':'Today’s tactic','maç':'games',
-  'Menüyü kapat':'Close menu','Menüyü aç':'Open menu','Satranç dünyan':'Your chess world','Oyun alanı':'Play area','Taktik antrenmanı':'Tactics training','Satranç okulu':'Chess school',
-  'Özgürce oyna. Birlikte geliş.':'Play freely. Grow together.','Sesi kapat':'Mute sound','Sesi aç':'Enable sound','HER GÜN BİR ADIM İLERİ':'A LITTLE BETTER EVERY DAY',
-  'BİLGİNİ TAHTAYA TAŞI':'BRING YOUR KNOWLEDGE TO THE BOARD','HER HAMLEYLE YÜKSEL':'RISE WITH EVERY MOVE','HER OYUN BİR HİKÂYE':'EVERY GAME TELLS A STORY','HAMLE SENDE':'YOUR MOVE',
-  'Gör. Düşün. En iyisini bul.':'Look. Think. Find the best move.','İyi oyun, sağlam temeller.':'Great games start with strong foundations.','Tahtadan zirveye.':'From the board to the top.',
-  'Tahtada bıraktığın izler.':'Your journey on the board.','Her oyun, yeni bir başlangıç.':'Every game, a new beginning.',
-  'Doğru hamleyi bul, fikrini öğren, oyununda uygula.':'Find the move, learn the idea, use it in your games.','İlk hamleden son mata, satrancı adım adım keşfet.':'Discover chess step by step, from your first move to checkmate.',
-  'Dünyadaki oyuncular arasında yerini bul.':'Find your place among players around the world.','Tamamladığın oyunları incele ve PGN olarak indir.':'Review your completed games and download them as PGN.',
-  'Bir arkadaşına meydan oku, bilgisayarla çalış veya yeni bir taktik keşfet.':'Challenge a friend, practise with the computer or discover a new tactic.',
-  'Oda bağlantısı':'Room connection','Sınırsız satranç':'Unlimited chess','Uyarıyı kapat':'Dismiss alert','Elo puanlı maç':'Rated game','Arkadaş maçı':'Friend match','Bilgisayara karşı':'Against the computer',
-  'Özel vezir kuralı':'Custom queen rules','Standart satranç':'Standard chess','Tahtayı çevir':'Flip board','Tahtayı ters çevir':'Flip board','Tahta ayarları':'Board settings','Şah mat':'Checkmate',
-  'Vezir atlama sınırı: beyaz':'Queen jump limit: white',', siyah':', black','taş.':'pieces.',
-  'Geçmiş hamleyi inceliyorsun':'Reviewing a previous move','Taktik tamamlandı!':'Tactic completed!','Beyaz oynar. En iyi hamleyi bul.':'White to play. Find the best move.',
-  'Arkadaşının katılması bekleniyor…':'Waiting for your friend…','Arkadaşın bekleniyor':'Waiting for your friend','PoyBot düşünüyor…':'PoyBot is thinking…','Şah! Şahını korumalısın.':'Check! Protect your king.',
-  'Sıra sende. Güzel bir hamle yap.':'Your turn. Make a great move.','Rakibin düşünüyor…':'Your opponent is thinking…','Sıra beyazda':'White to play','Taktik tahtası':'Tactics board',
-  'Beyaz için en güçlü devam yolunu bul':'Find the strongest continuation for White','Oda kodunu arkadaşınla paylaş':'Share the room code with your friend','Beyaz taşlar':'White pieces','Siyah taşlar':'Black pieces',
-  'Satranç tahtası':'Chessboard','PoyChess ana sayfa':'PoyChess home','Elo güncellendi':'Elo updated','Sıralamayı gör':'View standings',
-  'TAKTİK ANTRENMANI':'TACTICS TRAINING','Pozisyonu incele ve beyaz için en güçlü hamleyi tahtada oyna.':'Study the position and play White’s strongest move.',
-  'Önce şah çekişlerini, sonra taş alışlarını ve tehditleri ara.':'Look for checks, then captures and threats.','Sıradaki taktik':'Next tactic','Bir ipucu ver':'Give me a hint','Tamamlanan taktikler':'Completed tactics',
-  'Bir oyun başlat':'Start a game','Bilgisayar':'Computer','Arkadaşınla':'With a friend','Yeniden bağlanılıyor…':'Reconnecting…','Oyun devam ediyor':'Game in progress','Oyun tamamlandı':'Game completed',
-  'Bu kodu diğer cihazda gir.':'Enter this code on the other device.','Davet bağlantısını kopyala':'Copy invite link','Kodu bilen ilk kişi siyah taşlarla katılır. Oda 24 saat geçerlidir.':'The first person with the code joins as Black. The room lasts 24 hours.',
-  'Odadan ayrıl':'Leave room','ZAMAN KONTROLÜ':'TIME CONTROL','ZORLUK SEVİYESİ':'DIFFICULTY','Seviye':'Level','TAŞ RENGİN':'YOUR PIECES','Beyaz oyna':'Play White','Rastgele renk':'Random colour','Siyah oyna':'Play Black',
-  'Oyuna başla':'Start game','Kendi ritminde oyna, her hamlede geliş.':'Play at your own pace, improve with every move.','OYUNCU ADIN':'PLAYER NAME','Düzenle':'Edit','Arkadaş maçları Elo puanını etkiler.':'Friend matches affect your Elo rating.',
-  'Hazırlanıyor…':'Preparing…','Oda oluştur':'Create room','veya bir oyuna katıl':'or join a game','Oda kodu':'Room code','6 haneli kod':'6-character code','Katıl':'Join','İki cihaz, aynı tahta.':'Two devices, one board.',
-  'Hamleler':'Moves','hamle':'moves','İlk hamle hikâyeyi başlatır.':'The first move starts the story.','İlk konum':'Starting position','Önceki hamle':'Previous move','CANLI':'LIVE','OYUNA DÖN':'BACK TO GAME','Sonraki hamle':'Next move','Güncel konum':'Current position',
-  'Terk et':'Resign','Kabul et':'Accept','Teklif gönderildi':'Offer sent','Beraberlik':'Draw','Geri al':'Take back','PGN indir':'Download PGN','Geri alma isteğin gönderildi.':'Takeback request sent.',
-  'Rakibin son hamleyi geri almak istiyor.':'Your opponent wants to take back the last move.','Son hamle, iki oyuncu da onayladığında geri alınır. Harcanan süre geri verilmez. Yeni bir hamle isteği iptal eder.':'The last move is taken back when both players agree. Time spent is not refunded. A new move cancels the request.',
-  'Geri almayı kabul et':'Accept takeback','İsteği iptal et':'Cancel request','Reddet':'Decline','Rakibin beraberlik teklif etti. Hamle yaparak reddedebilir veya kabul edebilirsin.':'Your opponent offered a draw. Accept it, or make a move to decline.',
-  'GÜNÜN TAKTİĞİ':'DAILY TACTIC','BAŞLANGIÇ':'BEGINNER','Bir hamle. Büyük fark.':'One move. A big difference.','Matı görebiliyor musun?':'Can you spot checkmate?','Taktiği çöz':'Solve the tactic',
-  'MESAFELER ÖNEMLİ DEĞİL':'DISTANCE DOES NOT MATTER','Aynı tahta, farklı yerler.':'One board, different places.','Odanı oluştur, kodu paylaş, oyuna başla.':'Create a room, share the code, start playing.','Arkadaşını davet et':'Invite a friend',
-  'Taktikle pekiştir':'Practise with tactics','Tahtada dene':'Try on the board','Tamamlanan oyunlar':'Completed games','oyun · Bu cihazda saklanır':'games · Stored on this device','İlk hikâyen henüz yazılmadı.':'Your first story is still to come.',
-  'Tamamladığın oyunlar burada görünecek.':'Your completed games will appear here.','Oyun alanına dön':'Back to the board','Satranç hepimiz için.':'Chess is for everyone.','Ücretsiz. Reklamsız. Sadece satranç.':'Free. No ads. Just chess.',
-  'Piyon terfisi':'Pawn promotion','Bir taş seç':'Choose a piece','Piyonun son sıraya ulaştı.':'Your pawn reached the last rank.','Oyun işlemi':'Game action','Pencereyi kapat':'Close dialog','Sana göre bir tahta.':'A board that feels like yours.',
-  'Oyuncu profili · Dil · Ülke':'Player profile · Language · Country','Hamle sesleri':'Move sounds','Yasal hamleleri göster':'Show legal moves','Mavi tahta teması':'Blue board theme','Tamam':'Done','Bir hamleyle başla.':'Start with a move.',
-  'Taşını seç, sonra gitmek istediğin kareye dokun. Bilgisayarda sürükleyip bırakabilirsin. Noktalar yasal hamleleri gösterir.':'Select a piece, then tap its destination. On a computer you can drag and drop. Dots show legal moves.',
-  'Arkadaşınla:':'With a friend:','“Arkadaşınla” sekmesinde oda oluştur. Altı karakterli kodu diğer cihazda aynı sekmeye yazıp “Katıl” düğmesine bas.':'Create a room in the “With a friend” tab. Enter its six-character code on the other device and tap “Join”.',
-  'Bilgisayarla:':'With the computer:','Süreyi, seviyeyi ve taş rengini seç, ardından oyuna başla. Süre devam ederken sayfadan ayrılmak saati durdurmaz.':'Choose the time control, difficulty and colour, then start. Leaving the page does not pause a running clock.',
-  'Taktikler:':'Tactics:','Beyaz için en iyi devam yolunu bul. Takılırsan açıklamalı ipucunu aç.':'Find the best continuation for White. If you get stuck, open the explanatory hint.','Anladım, oynayalım':'Got it, let’s play',
-  'Oyunu terk etmek istiyor musun?':'Resign this game?','Yeni bir sayfa açalım mı?':'Start a fresh game?','Mevcut oyun rakibinin galibiyetiyle sona erecek.':'The current game will end with a win for your opponent.',
-  'Bilgisayarla devam eden oyunun sona erecek ve yeni bir oyun başlayacak.':'Your current computer game will end and a new game will start.','Oyuna dön':'Return to game','Yeni oyuna başla':'Start new game',
-  'Kaydedilmiş oyun açılamadı. Yeni bir oyun başlatabilirsin.':'The saved game could not be opened. You can start a new game.','Profil yüklenemedi. Tekrar dene.':'Your profile could not be loaded. Try again.',
-  'Satranç motoru yüklenemedi. Sayfayı yenileyebilirsin.':'The chess engine could not be loaded. You can refresh the page.','İşlem tamamlanamadı.':'The action could not be completed.','Bağlantı kurulamadı.':'Could not connect.',
-  'Bu hamle hedefe ulaşmıyor. Şah çekişlerini ve tehditleri yeniden incele.':'That move does not solve the tactic. Look at checks and threats again.','Doğru hamle! Rakip cevap verdi. Şimdi avantajını kazan.':'Correct! Your opponent replied. Now claim your advantage.',
-  'Önce devam eden çevrim içi maçı bitir veya terk et.':'Finish or resign the current online game first.','Panoya kopyalandı.':'Copied to clipboard.','Kopyalanamadı. Kodu seçip elle kopyalayabilirsin.':'Could not copy. Select the code and copy it manually.',
-  'PoyBot geri alma isteğini kabul etti. Harcanan süre geri verilmedi.':'PoyBot accepted the takeback. Time spent was not refunded.',
-  'Önce oyuncu profilini tamamla.':'Complete your player profile first.','Kendi odana rakip olarak katılamazsın.':'You cannot join your own room as your opponent.','Geçerli bir 6 karakterli oda kodu gir.':'Enter a valid six-character room code.',
-  'Oda bulunamadı veya süresi doldu.':'Room not found or expired.','Oda bulunamadı veya 24 saatlik süresi doldu.':'Room not found or its 24-hour lifetime has expired.','Bu odaya önce katılmalısın.':'Join this room first.',
-  'Odaya ulaşılamıyor. Birazdan tekrar dene.':'Could not reach the room. Try again shortly.','Oda oluşturulamadı. Tekrar dene.':'Could not create the room. Try again.','Bu oda dolu veya oyun sona erdi.':'This room is full or the game has ended.',
-  'Bu odaya başka bir oyuncu katıldı.':'Another player joined this room.','Bu oyun için yetkin yok.':'You do not have access to this game.','Arkadaşının katılması bekleniyor.':'Waiting for your friend to join.','Oyun sona erdi.':'The game has ended.',
-  'Oyun güncellendi. Hamleni tekrar dene.':'The game has changed. Try your move again.','Şu anda rakibinin sırası.':'It is your opponent’s turn.','Bu hamle geçerli değil.':'That move is not legal.',
-  'Geri alınacak hamle yok.':'There is no move to take back.','Rakibinin onayı bekleniyor.':'Waiting for your opponent’s approval.','Bekleyen geri alma isteği yok.':'There is no pending takeback request.',
-  'Oyun güncellendi. Lütfen tekrar dene.':'The game has changed. Please try again.','Sunucuya ulaşılamıyor. Lütfen tekrar dene.':'Could not reach the server. Please try again.',
-  'Anlaşmalı beraberlik.':'Draw by agreement.','Pat — oyun berabere.':'Stalemate — draw.','Üç kez tekrar — oyun berabere.':'Threefold repetition — draw.','Yetersiz materyal — oyun berabere.':'Insufficient material — draw.','50 hamle kuralı — oyun berabere.':'50-move rule — draw.',
-  'Taşlarını tanı':'Know your pieces','Satrancın alfabesi':'The alphabet of chess','Güçlü bir başlangıç':'A strong start','Açılışın üç altın kuralı':'Three golden opening rules','Taktikleri fark et':'Spot the tactics','Çatal, şiş ve açmaz':'Forks, skewers and pins','Oyunu bitir':'Finish the game','Mat ve beraberlik':'Checkmate and draws',
-  'Şah her yöne bir kare, vezir düz ve çapraz, kale düz, fil çapraz hareket eder. At L çizer ve taşların üzerinden atlayabilir. Piyon ileri gider, çapraz alır; ilk hamlesinde iki kare ilerleyebilir.':'The king moves one square in any direction. The queen moves straight or diagonally, the rook straight and the bishop diagonally. Knights move in an L and can jump. Pawns move forward, capture diagonally and may advance two squares on their first move.',
-  'Taşların yaklaşık değeri: piyon 1, at ve fil 3, kale 5, vezir 9. Şahın değeri hesaplanmaz; onu korumalısın.':'Approximate values: pawn 1, knight and bishop 3, rook 5, queen 9. The king has no numerical value; you must protect it.',
-  'Önce merkezi kontrol et. e4 veya d4 ile başla, atlarını ve fillerini geliştir. Aynı taşı gereksiz yere tekrar oynama. Vezirini çok erken çıkarmak rakibe tempo kazandırabilir.':'Control the centre first. Start with e4 or d4 and develop your knights and bishops. Avoid moving the same piece repeatedly without a reason. An early queen can give your opponent free developing moves.',
-  'Şahını rok yaparak güvene al. Rok için şah ve kale hareket etmemiş olmalı; araları boş olmalı ve şah tehdit altındaki bir kareden geçmemelidir.':'Castle to keep your king safe. The king and rook must not have moved, the path must be clear and the king cannot castle out of, through or into check.',
-  'Çatal, bir taşla iki tehdittir. Açmazda taş hareket ederse arkasındaki daha değerli taşı açığa çıkarır. Şişte önce değerli taş tehdit edilir, o kaçınca arkasındaki taş alınır.':'A fork creates two threats with one piece. A pin prevents a piece from moving without exposing a more valuable piece behind it. A skewer attacks the valuable piece first, then captures the piece behind it.',
-  'Her hamlede önce şah çekişleri, sonra taş alışlarını, ardından doğrudan tehditleri incele. Taktik bölümünde bu düşünme biçimini çalış.':'On every move, check forcing moves: checks, captures and direct threats. Practise this approach in the tactics section.',
-  'Şah tehdit altındaysa ve hiçbir yasal hamleyle kurtulamıyorsa mat olur. Şah tehdit altında değilken hiç yasal hamle yoksa pat olur: oyun beraberedir.':'Checkmate occurs when a king is in check with no legal escape. If the king is not in check but there is no legal move, the result is stalemate: a draw.',
-  'Piyon son sıraya ulaştığında vezir, kale, fil veya ata terfi eder. En güçlü taş çoğunlukla vezirdir; bazen at terfisi taktik kazandırır.':'A pawn on the last rank promotes to a queen, rook, bishop or knight. The queen is usually strongest; sometimes a knight wins a tactic.',
-  'Son sıraya dikkat':'Watch the back rank','Arka sıra matı':'Back-rank mate','Bir at, iki tehdit':'One knight, two threats','Çatal':'Fork','Orta':'Intermediate','Kralın etrafındaki ağ':'A net around the king','Bir hamlede mat':'Mate in one','Şahını oyuna kat':'Bring your king into play','Kale matı':'Rook checkmate',
-  'Siyah şahın kaçış karelerini kendi piyonları kapatıyor. Kaleyi son sıraya getir.':'Black’s own pawns block the king’s escape. Bring your rook to the back rank.',
-  'Re8# ile mat! Kale sekizinci sırayı kontrol ederken f7, g7 ve h7 piyonları şahın kaçmasını engelliyor.':'Re8# is checkmate! The rook controls the eighth rank and the f7, g7 and h7 pawns block the king’s escape.',
-  'Atı f7 karesine getir. Hem şahı hem veziri aynı anda tehdit edebilirsin.':'Bring the knight to f7 to attack the king and queen at the same time.',
-  'Nf7+ şah ve vezire çatal atar. Şah kaçtıktan sonra Nxd8 ile veziri kazanırsın. Zorlayıcı hamleleri önce ara.':'Nf7+ forks the king and queen. After the king moves, Nxd8 wins the queen. Look for forcing moves first.',
-  'Veziri g7 karesine yerleştir. Beyaz şahın onu koruduğuna dikkat et.':'Put the queen on g7. Notice how the white king protects her.',
-  'Qg7# ile mat! Vezir kaçış karelerini kapatır, f6 üzerindeki şah da veziri korur. Taşların birlikte çalışması önemlidir.':'Qg7# is checkmate! The queen covers the escape squares and the king on f6 protects her. Pieces work best together.',
-  'Beyaz şah g7 ve h7 karelerini kontrol ediyor. Kale hangi sıradan şah çekmeli?':'The white king controls g7 and h7. From which rank should the rook give check?',
-  'Ra8# ile mat. Aktif şah kaçış karelerini kapatır; kale son sırada işi bitirir.':'Ra8# is checkmate. The active king closes the escape squares and the rook finishes on the back rank.',
-  'piyon':'pawn','at':'knight','fil':'bishop','kale':'rook','vezir':'queen','şah':'king',
+import { isLanguage, type Language } from './languages.ts';
+import tr from './locales/tr.json' with { type: 'json' };
+import en from './locales/en.json' with { type: 'json' };
+export type Messages = Record<string,string>;
+const catalogs:Partial<Record<Language,Messages>>={tr,en};
+// Native Node tests need JSON attributes; Vite serves browser JSON as JavaScript modules.
+const jsonImportOptions=typeof window==='undefined'?{with:{type:'json'}}:undefined;
+const loaders:Record<Exclude<Language,'tr'|'en'>,()=>Promise<{default:Messages}>>= {
+  'es':()=>import('./locales/es.json',jsonImportOptions),
+  'fr':()=>import('./locales/fr.json',jsonImportOptions),
+  'de':()=>import('./locales/de.json',jsonImportOptions),
+  'it':()=>import('./locales/it.json',jsonImportOptions),
+  'pt':()=>import('./locales/pt.json',jsonImportOptions),
+  'ru':()=>import('./locales/ru.json',jsonImportOptions),
+  'uk':()=>import('./locales/uk.json',jsonImportOptions),
+  'ar':()=>import('./locales/ar.json',jsonImportOptions),
+  'fa':()=>import('./locales/fa.json',jsonImportOptions),
+  'he':()=>import('./locales/he.json',jsonImportOptions),
+  'hi':()=>import('./locales/hi.json',jsonImportOptions),
+  'bn':()=>import('./locales/bn.json',jsonImportOptions),
+  'ur':()=>import('./locales/ur.json',jsonImportOptions),
+  'zh-CN':()=>import('./locales/zh-CN.json',jsonImportOptions),
+  'zh-TW':()=>import('./locales/zh-TW.json',jsonImportOptions),
+  'ja':()=>import('./locales/ja.json',jsonImportOptions),
+  'ko':()=>import('./locales/ko.json',jsonImportOptions),
+  'id':()=>import('./locales/id.json',jsonImportOptions),
+  'ms':()=>import('./locales/ms.json',jsonImportOptions),
+  'vi':()=>import('./locales/vi.json',jsonImportOptions),
+  'th':()=>import('./locales/th.json',jsonImportOptions),
+  'nl':()=>import('./locales/nl.json',jsonImportOptions),
+  'pl':()=>import('./locales/pl.json',jsonImportOptions),
+  'ro':()=>import('./locales/ro.json',jsonImportOptions),
+  'hu':()=>import('./locales/hu.json',jsonImportOptions),
+  'cs':()=>import('./locales/cs.json',jsonImportOptions),
+  'sv':()=>import('./locales/sv.json',jsonImportOptions),
+  'da':()=>import('./locales/da.json',jsonImportOptions),
+  'no':()=>import('./locales/no.json',jsonImportOptions),
+  'fi':()=>import('./locales/fi.json',jsonImportOptions),
 };
-export function translate(text:string,language:Language):string {
-  if(language==='tr')return text;
-  if(english[text])return english[text];
-  const trimmed=text.trim();if(english[trimmed])return text.replace(trimmed,english[trimmed]);
-  return text.replace(/Beyaz/g,'White').replace(/Siyah/g,'Black').replace(/beyaz /g,'white ').replace(/siyah /g,'black ').replace(/ boş/g,' empty').replace(/Seviye/g,'Level').replace(/Başlangıç/g,'Beginner').replace(/Dengeli/g,'Balanced').replace(/Güçlü/g,'Strong').replace(/taşlar/g,'pieces')
-    .replace(/şah mat ile kazandı\./g,'won by checkmate.').replace(/süre ile kazandı\./g,'won on time.').replace(/kazandı\. Rakibi terk etti\./g,'won by resignation.').replace(/kazandı\. Oyunu terk ettin\./g,'won. You resigned.').replace(/Oda kodunu kopyala/g,'Copy room code').replace(/olarak terfi et/g,'promotion');
+const pending:Partial<Record<Language,Promise<void>>>={};
+const ids=Object.keys(en);
+const keys:Record<string,string>=Object.fromEntries(Object.entries(tr).map(([id,text])=>[text,id]));
+const englishKeys:Record<string,string>=Object.fromEntries(Object.entries(en).map(([id,text])=>[text,id]));
+export function validateCatalog(messages:unknown):messages is Messages {
+  if(!messages||typeof messages!=='object')return false;
+  const value=messages as Messages;
+  return Object.keys(value).length===ids.length&&ids.every(id=>typeof value[id]==='string'&&value[id].trim()&&
+    JSON.stringify((value[id].match(/\{[a-z]+\}/g)||[]).sort())===JSON.stringify(((en as Messages)[id].match(/\{[a-z]+\}/g)||[]).sort()));
+}
+export async function loadLocale(language:Language):Promise<void> {
+  if(!isLanguage(language))throw new Error('Unsupported language');
+  if(catalogs[language]||language==='tr'||language==='en')return;
+  if(!pending[language])pending[language]=loaders[language]().then(module=>{
+    if(!validateCatalog(module.default))throw new Error('Incomplete language catalog');
+    catalogs[language]=module.default;
+  }).finally(()=>{delete pending[language];});
+  return pending[language];
+}
+export function translate(text:string,language:Language,values:Record<string,string|number>={}):string {
+  const trimmed=text.trim();
+  const id=keys[trimmed]||englishKeys[trimmed];
+  if(id){const value=((catalogs[language]||en) as Messages)[id]||(en as Messages)[id];return text.replace(trimmed,value.replace(/\{([a-z]+)\}/g,(match,key)=>String(values[key]??match)));}
+  // Saved/online results use a stable Turkish server representation. Translate
+  // only recognized result formats; never run replacements over player names.
+  const result=trimmed.match(/^(Beyaz|Siyah) (şah mat ile kazandı\.|süre ile kazandı\.|kazandı\. Rakibi terk etti\.|kazandı\. Oyunu terk ettin\.)$/);
+  if(result)return translate('{color} '+result[2],language,{color:translate(result[1],language)});
+  return text;
 }

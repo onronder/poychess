@@ -1,6 +1,6 @@
-import type { Profile } from './profile';
+import type { Profile, Language } from './profile';
 import { eloChange, resultScore } from './ratings';
-export type PlayerRow = {id:string;token_hash:string;display_name:string;country:string;language:'tr'|'en';rating:number;games:number;wins:number;draws:number;losses:number;rating_version:number;created_at:number};
+export type PlayerRow = {id:string;token_hash:string;display_name:string;country:string;language:Language;rating:number;games:number;wins:number;draws:number;losses:number;rating_version:number;created_at:number};
 export const tokenHash=async(value:string)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))).map(b=>b.toString(16).padStart(2,'0')).join('');
 export const publicPlayer=(p:PlayerRow):Profile=>({id:p.id,displayName:p.display_name,country:p.country,language:p.language,rating:p.rating,games:p.games,wins:p.wins,draws:p.draws,losses:p.losses});
 export async function authenticatedPlayer(db:D1Database, request:Request) {

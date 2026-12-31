@@ -1,6 +1,6 @@
 # PoyChess
 
-Türkçe ve mobil uyumlu satranç platformu. React + Vinext / Cloudflare Workers, D1 ve chess.js kullanır.
+32 dilde, mobil uyumlu satranç platformu. React + Vinext / Cloudflare Workers, D1 ve chess.js kullanır.
 
 ## Oyun
 
@@ -14,13 +14,19 @@ Türkçe ve mobil uyumlu satranç platformu. React + Vinext / Cloudflare Workers
 
 ## Profil, dil ve liderlik tablosu
 
-- İlk oyundan önce Türkçe veya İngilizce, ülke ve ad/takma ad seçilir. Profil ayarlardan düzenlenebilir. Soyadı alanı isteğe bağlıdır, yalnızca tarayıcıda kalır ve sunucuya gönderilmez. Herkese açık liste yalnızca ad/takma ad, ülke, puan ve oyun istatistiklerini içerir.
+- İlk oyundan önce 32 dilden biri, ülke ve ad/takma ad seçilir. Profil ayarlardan düzenlenebilir. Soyadı alanı isteğe bağlıdır, yalnızca tarayıcıda kalır ve sunucuya gönderilmez. Herkese açık liste yalnızca ad/takma ad, ülke, puan ve oyun istatistiklerini içerir.
 - Her yeni profil API üzerinden **100 Elo** ile oluşturulur. Galibiyet **+5**, mağlubiyet **−3**, beraberlik **0** puandır. Bu sabit PoyChess puan sistemidir; klasik rakip gücüne dayalı Elo veya resmî federasyon derecesi değildir. Puanlar sıfırın altında da olabilir; her kayıp tam 3 puandır.
 - Yalnızca iki farklı profille oynanan yeni standart çevrim içi maçlar puanlıdır. Bot, taktik ve güncellemeden önce açılmış özel kurallı maçlar puansızdır. Gizli panel, erişim kodu, maç içi motor ipuçları ve vezir atlama ayarları kaldırıldı. Eski istekler sunucuda 410 ile reddedilir. Taktik öğretimindeki açıklamalı ipuçları korunur.
 - D1 oyuncu ve sonuç kayıtlarını kalıcı tutar. İstemci puan gönderemez. Her oda için tek sonuç kaydı ve atomik D1 batch ile iki oyuncu güncellenir; sürüm kontrolü eşzamanlı maçlardaki kayıp güncellemelerini engeller. Mat, terk, beraberlik ve zaman aşımı puanlanır. İki oyuncu da ayrılmışsa sunucu biten saatleri sonraki profil veya sıralama isteğinde işler.
 - Liderlik tablosu en az bir puanlı maç bitiren ilk 50 oyuncuyu gösterir. Dünya/oyuncunun ülkesi filtresi ve kendi sırası bulunur. Eşit puan: galibiyet, daha az maç, son olarak oyuncu kimliği sırası.
 - Giriş parolası yoktur: rastgele oyuncu anahtarı tarayıcıda saklanır, sunucu yalnızca özetini tutar. Yenileme aynı profili korur; tarayıcı verileri silinirse veya başka cihaz kullanılırsa yeni profil gerekir. Kimlik doğrulamalı hesap kurtarma ve cihazlar arası profil taşıma henüz yoktur. Oda koduyla iki cihazdan maç oynamak çalışır.
 - Bu topluluk sıralamasıdır; bir kişinin farklı tarayıcılarda yeni profiller açmasını veya harici motor kullanmasını tespit eden bir sistem içermez.
+
+## Desteklenen 32 dil
+
+Türkçe, İngilizce, İspanyolca, Fransızca, Almanca, İtalyanca, Portekizce, Rusça, Ukraynaca, Arapça, Farsça, İbranice, Hintçe, Bengalce, Urduca, Basitleştirilmiş Çince, Geleneksel Çince, Japonca, Korece, Endonezce, Malayca, Vietnamca, Tayca, Felemenkçe, Lehçe, Romence, Macarca, Çekçe, İsveççe, Danca, Norveççe ve Fince.
+
+Menüler, profil, liderlik tablosu, oyun sonuçları, taktik açıklamaları ve dersler çevrilir. Ülke adları seçilen dile göre gösterilir. Arapça, Farsça, İbranice ve Urduca sağdan sola düzen kullanır; satranç tahtası, koordinatlar ve hamle notasyonu yön değiştirmez. Dil tercihi profilde saklanır. Çeviriler lib/locales altında aynı 325 mesaj kimliğini kullanır; Türkçe/İngilizce dışındaki dil paketleri ilk seçimde yüklenir.
 
 ## Çalıştırma
 
@@ -41,6 +47,7 @@ Yerel adres: http://127.0.0.1:5173. Mobil cihazdan uzaktaki yayımlanmış URL k
 
 ```sh
 npx tsc --noEmit
+node --test tests/locales.test.mjs
 node --test tests/rules.test.mjs
 node --test tests/engine.test.mjs
 node --test tests/rooms.test.mjs tests/ratings.test.mjs

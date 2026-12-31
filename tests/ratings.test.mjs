@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { eloChange, resultScore } from '../lib/ratings.ts';
 import { validateProfile } from '../lib/profile.ts';
+import { languages } from '../lib/languages.ts';
 const origin='http://127.0.0.1:5173';
 async function api(path,body,headers={}) {
   const r=await fetch(origin+path,{...(body?{method:'POST',body:JSON.stringify(body)}:{}),headers:{'Content-Type':'application/json',...headers}});
@@ -66,4 +67,13 @@ test('abandoned expired rooms settle on profile access, legacy rooms stay unrate
   assert.equal((await me(w)).losses,1);assert.equal((await me(b)).rating,105);
   const old=await match(w,b);database=db();database.prepare('UPDATE rooms SET rated=0 WHERE code=?').run(old.code);database.close();
   await act(old,'resign','b');assert.equal((await me(w)).games,1);assert.equal(old.room.ratingResult,null);
+});
+
+test('all 32 language preferences persist through the profile API without changing Elo',async()=>{
+  const p=await profile('Locale Tester');
+  for(const {code} of languages){
+    const update=await api('/api/profile',{displayName:'Locale Tester',country:'TR',language:code},{'X-Profile-Token':p.token});
+    assert.equal(update.status,200,code);
+    const saved=await me(p);assert.equal(saved.language,code);assert.equal(saved.rating,100);assert.equal(saved.games,0);
+  }
 });
